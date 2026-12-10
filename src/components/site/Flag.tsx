@@ -9,6 +9,14 @@ const vertical = (a: string, b: string, c: string) => <><rect width="30" height=
 const star = (x = 15, y = 10, color = "#ffde00", size = 3) => <path d="M0-1 .224-.309 .951-.309 .363.118 .588.809 0 .382 -.588.809 -.363.118 -.951-.309 -.224-.309Z" fill={color} transform={`translate(${x} ${y}) scale(${size})`} />;
 const unionCanton = <svg width="15" height="10" viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169" /><path d="m0 0 30 20M30 0 0 20" stroke="#fff" strokeWidth="5" /><path d="m0 0 30 20M30 0 0 20" stroke="#C8102E" strokeWidth="2" /><path d="M15 0v20M0 10h30" stroke="#fff" strokeWidth="7" /><path d="M15 0v20M0 10h30" stroke="#C8102E" strokeWidth="4" /></svg>;
 const flags: Record<string, ReactNode> = {
+  AT: horizontal("#C8102E", "#fff", "#C8102E"),
+  EE: horizontal("#0072CE", "#000", "#fff"),
+  GR: <><rect width="30" height="20" fill="#0D5EAF" />{[1,3,5,7].map((i) => <rect key={i} y={i * 20 / 9} width="30" height={20 / 9} fill="#fff" />)}<rect width="11.1" height="11.1" fill="#0D5EAF" /><rect x="4.44" width="2.22" height="11.1" fill="#fff" /><rect y="4.44" width="11.1" height="2.22" fill="#fff" /></>,
+  IE: vertical("#169B62", "#fff", "#FF883E"),
+  LT: horizontal("#FDB913", "#006A44", "#C1272D"),
+  UG: <>{["#000","#FCDC04","#D90000","#000","#FCDC04","#D90000"].map((c, i) => <rect key={i} y={i * 20 / 6} width="30" height={20 / 6} fill={c} />)}<circle cx="15" cy="10" r="3.6" fill="#fff" /></>,
+  RO: vertical("#002B7F", "#FCD116", "#CE1126"),
+  LK: <><rect width="30" height="20" fill="#FFBE29" /><rect x="1.5" y="1.5" width="3" height="17" fill="#00534E" /><rect x="4.5" y="1.5" width="3" height="17" fill="#EB7400" /><rect x="9" y="1.5" width="19.5" height="17" fill="#8D153A" /></>,
   AU: <><rect width="30" height="20" fill="#012169" />{unionCanton}{star(7,15,"#fff",2.2)}{star(22,5,"#fff",1.5)}{star(19,10,"#fff",1.5)}{star(26,10,"#fff",1.5)}{star(22,16,"#fff",1.5)}{star(24,12,"#fff",.7)}</>,
   NZ: <><rect width="30" height="20" fill="#012169" />{unionCanton}<g stroke="#fff" strokeWidth=".25">{star(22,5,"#C8102E",1.7)}{star(18,10,"#C8102E",1.7)}{star(26,9,"#C8102E",1.7)}{star(22,16,"#C8102E",1.7)}</g></>,
   BD: <><rect width="30" height="20" fill="#006A4E" /><circle cx="13.5" cy="10" r="6" fill="#F42A41" /></>,

@@ -12,7 +12,11 @@ export interface Startup {
   domain: string;
   website: string;
   description: { fr: string; en: string };
-  featured: boolean;
+  /** Internal review flags — never displayed publicly. */
+  urlVerified?: boolean;
+  source?: string;
+  autoTranslated?: boolean;
+  featured?: boolean;
 }
 export interface StartupLogo { src: string; source: string; kind: string; asset?: { url: string } }
 export const startupRecords: Startup[] = records;

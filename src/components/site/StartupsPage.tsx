@@ -54,7 +54,7 @@ export function StartupsPage({ filters, descriptions }: { filters: StartupFilter
           </div>
           <p className="mt-4 text-xs font-medium text-brand">{label("domains", s.domain)}</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{descriptions[s.slug]}</p>
-          <Button asChild variant="link" className="mt-3 h-auto max-w-full whitespace-normal px-0 text-start"><a href={s.website} target="_blank" rel="noopener noreferrer nofollow">{c.official}<ArrowUpRight aria-hidden="true" /></a></Button>
+          {s.website ? <Button asChild variant="link" className="mt-3 h-auto max-w-full whitespace-normal px-0 text-start"><a href={s.website} target="_blank" rel="noopener noreferrer nofollow">{c.official}<ArrowUpRight aria-hidden="true" /></a></Button> : null}
         </article>)}
       </div>
       <div className="mt-9 border-t border-border pt-6"><p className="max-w-4xl text-xs leading-relaxed text-muted-foreground">{c.legal} <a href="mailto:contact@careline.doctor" className="break-all text-brand underline">contact@careline.doctor</a>.</p><Button asChild variant="outline" className="mt-5 h-auto min-h-10 whitespace-normal"><a href="mailto:contact@careline.doctor?subject=Proposition%20de%20start-up"><Mail />{c.propose}</a></Button></div>
