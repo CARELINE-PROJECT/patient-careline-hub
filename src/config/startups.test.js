@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test";
 import { startupRecords, isStartupVisible, visibleStartups, matchesStartup } from "./startups";
 
-test("the supplied catalog preserves all 313 distinct startup records", () => {
-  expect(startupRecords).toHaveLength(313);
-  expect(new Set(startupRecords.map(s => s.slug)).size).toBe(313);
+test("the supplied catalog preserves all 842 distinct startup records", () => {
+  expect(startupRecords).toHaveLength(842);
+  expect(new Set(startupRecords.map(s => s.slug)).size).toBe(842);
 });
 test("only unreachable, HTTP 404 and HTTP 410 hide a startup", () => {
   for (const status of ["unreachable", "http_404", "http_410"]) expect(isStartupVisible(status)).toBe(false);
@@ -12,8 +12,11 @@ test("only unreachable, HTTP 404 and HTTP 410 hide a startup", () => {
 test("ophthalmology precedes other domains even if those are featured", () => {
   const rows = visibleStartups({});
   const lastEye = rows.findLastIndex(s => s.domain === "ophtalmologie");
-  expect(lastEye).toBe(21);
-  expect(rows.slice(0, 22).every(s => s.domain === "ophtalmologie")).toBe(true);
+  const eyes = rows.filter(s => s.domain === "ophtalmologie").length;
+  expect(lastEye).toBe(eyes - 1);
+  expect(rows.slice(0, eyes).every(s => s.domain === "ophtalmologie")).toBe(true);
+
+
 });
 test("country, continent, domain and company-name filters combine", () => {
   const entry = startupRecords.find(s => s.slug === "belkin-vision");

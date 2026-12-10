@@ -4,7 +4,7 @@ import { startupRecords } from "./startups";
 import { startupPath } from "../i18n/startups";
 import { readFile } from "node:fs/promises";
 
-test("all 19 public languages have all 313 supplied startup descriptions", async () => {
+test("all 19 public languages have all 842 supplied startup descriptions", async () => {
   expect(locales).toHaveLength(19);
   const slugs = startupRecords.map(s => s.slug).sort();
   for (const locale of locales) {
