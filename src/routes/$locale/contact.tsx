@@ -9,6 +9,7 @@ import { GlobalPresence } from "@/components/site/GlobalPresence";
 
 export const Route = createFileRoute("/$locale/contact")({
   staticData: { sitemap: true },
+  validateSearch: (raw: Record<string, unknown>): { subject?: string } => typeof raw["subject"] === "string" ? { subject: raw["subject"].slice(0, 160) } : {},
   head: ({ params }) => staticRouteHead("contact", "/contact", params.locale),
   component: Contact,
 });
@@ -21,7 +22,7 @@ function Contact() {
       <PageHero eyebrow={t("contact.eyebrow")} title={t("contact.title")} lead={t("contact.lead")} />
       <Section className="pt-4 md:pt-5">
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-start">
-          <ContactForm />
+          <ContactForm initialSubject={Route.useSearch().subject} />
           <Glass className="p-7">
             <h2 className="font-display text-lg tracking-tight text-branddeep">
               {t("contact.detailsTitle")}

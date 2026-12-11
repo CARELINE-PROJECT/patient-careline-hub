@@ -9,6 +9,11 @@ const vertical = (a: string, b: string, c: string) => <><rect width="30" height=
 const star = (x = 15, y = 10, color = "#ffde00", size = 3) => <path d="M0-1 .224-.309 .951-.309 .363.118 .588.809 0 .382 -.588.809 -.363.118 -.951-.309 -.224-.309Z" fill={color} transform={`translate(${x} ${y}) scale(${size})`} />;
 const unionCanton = <svg width="15" height="10" viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169" /><path d="m0 0 30 20M30 0 0 20" stroke="#fff" strokeWidth="5" /><path d="m0 0 30 20M30 0 0 20" stroke="#C8102E" strokeWidth="2" /><path d="M15 0v20M0 10h30" stroke="#fff" strokeWidth="7" /><path d="M15 0v20M0 10h30" stroke="#C8102E" strokeWidth="4" /></svg>;
 const flags: Record<string, ReactNode> = {
+  ET: <>{horizontal("#078930", "#FCDD09", "#DA121A")}<circle cx="15" cy="10" r="4" fill="#0F47AF" />{star(15,10,"#FCDD09",3)}</>,
+  KH: <><rect width="30" height="20" fill="#032EA1" /><rect y="5" width="30" height="10" fill="#E00025" /><rect x="11" y="7.5" width="8" height="5" fill="#fff" /></>,
+  NP: <><rect width="30" height="20" fill="#fff" /><path d="M8 1 22 10H12L22 19H8Z" fill="#DC143C" stroke="#003893" strokeWidth="1" /></>,
+  TW: <><rect width="30" height="20" fill="#FE0000" /><rect width="15" height="10" fill="#000095" /><circle cx="7.5" cy="5" r="2.5" fill="#fff" /></>,
+  ZW: <>{[0,1,2,3,4,5,6].map(i => <rect key={i} y={i*20/7} width="30" height={20/7} fill={["#006400","#FFD200","#D40000","#000","#D40000","#FFD200","#006400"][i]} />)}<path d="M0 0 12 10 0 20Z" fill="#fff" stroke="#000" strokeWidth=".5" />{star(4.5,10,"#D40000",2.5)}</>,
   AT: horizontal("#C8102E", "#fff", "#C8102E"),
   EE: horizontal("#0072CE", "#000", "#fff"),
   GR: <><rect width="30" height="20" fill="#0D5EAF" />{[1,3,5,7].map((i) => <rect key={i} y={i * 20 / 9} width="30" height={20 / 9} fill="#fff" />)}<rect width="11.1" height="11.1" fill="#0D5EAF" /><rect x="4.44" width="2.22" height="11.1" fill="#fff" /><rect y="4.44" width="11.1" height="2.22" fill="#fff" /></>,

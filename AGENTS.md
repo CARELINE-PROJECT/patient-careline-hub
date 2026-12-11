@@ -37,3 +37,4 @@
 - Keep the startup directory in static JSON catalogs, with route-loaded description translations separate from original records and logo provenance separate from commercial relationships; derive URLs, filters, banner and structured data from that catalog.
 
 - Render security information through shared SecurityContent on Security and after Services; use a secondary heading when embedded to preserve one primary heading and identical localized content.
+- Read the 301-organisation humanitarian directory only through useOrganisations(); filtering rules live in config/healthOrganisations so the JSON source can later become a database table without touching components.

@@ -4,13 +4,15 @@ import { useI18n } from "@/i18n";
 import { staticRouteHead } from "@/i18n/head";
 import { humanitarianCopy, humanitarianLabels } from "@/i18n/humanitarian";
 import { ResponsivePhoto } from "@/components/site/ResponsivePhoto";
-import { OrganizationDirectory } from "@/components/site/OrganizationDirectory";
+import { HealthOrganisationDirectory } from "@/components/site/HealthOrganisationDirectory";
+import { organisationSearchSchema } from "@/config/healthOrganisations";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/$locale/humanitaire")({
   staticData: { sitemap: true },
+  validateSearch: raw => organisationSearchSchema.parse(raw),
   head: ({ params }) => staticRouteHead("humanitarian", "/humanitaire", params.locale),
   component: Humanitarian,
 });
@@ -49,7 +51,7 @@ function Humanitarian() {
       <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{c.technologyLead}</p>
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{c.illustration}</p>
     </Section>
-    <OrganizationDirectory />
+    <HealthOrganisationDirectory filters={Route.useSearch()} />
     <Section tone="deep"><h2 className="max-w-3xl font-display text-3xl leading-tight text-primary-foreground">{c.contact}</h2><p className="mt-4 max-w-2xl leading-relaxed text-primary-foreground/85">{c.contactLead}</p><Button asChild className="mt-6 h-auto min-h-11 whitespace-normal bg-aqua px-5 py-3 text-branddeep hover:bg-aqua/90"><LocalizedLink to="/contact">{c.action}<ArrowRight aria-hidden="true" /></LocalizedLink></Button></Section>
   </>;
 }

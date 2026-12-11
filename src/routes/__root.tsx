@@ -172,7 +172,7 @@ function RootComponent() {
             {/* Required: nested routes render here. */}
             <Outlet />
           </main>
-          <OrganizationDirectory compact />
+          {stripLocalePrefix(pathname) !== "/humanitaire" && <OrganizationDirectory compact />}
           <Footer />
           <CookieBanner />
           <DocumentMetadata />

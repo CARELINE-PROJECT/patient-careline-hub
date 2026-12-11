@@ -104,3 +104,8 @@
 ## Current navigation request
 - [x] Replace Companies in header with Startup and retain Companies in footer.
 - [x] Append shared localized Security content after Services.
+
+## Humanitarian directory
+- [x] Filterable 301-organisation directory on Humanitaire
+- [x] Startup banner title: « Les start-up qui transforment la médecine dans le monde, connectés avec Careline »
+- [x] Humanitaire title: « La santé pour tous, sans frontières, connectés avec Careline »

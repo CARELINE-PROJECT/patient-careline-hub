@@ -11,7 +11,7 @@ export const humanitarianLabels: Record<LocaleCode, string> = {
 };
 
 const fr = {
-  title: "La santé pour tous, sans frontières",
+  title: "La santé pour tous, sans frontières, connectés avec Careline",
   introduction: "Careline s’engage pour la santé de tous, partout dans le monde.",
   lead: "Notre ambition : mettre la technologie et l’innovation au service d’une santé plus accessible, plus inclusive et plus solidaire.",
   presentation: "Careline souhaite agir aux côtés d’associations, d’ONG et de fondations de santé à travers le monde pour rendre les soins médicaux accessibles au plus grand nombre, notamment aux populations les plus vulnérables.",

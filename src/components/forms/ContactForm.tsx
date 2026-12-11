@@ -19,10 +19,10 @@ const initial = {
   consent: false,
 };
 
-export function ContactForm() {
+export function ContactForm({ initialSubject }: { initialSubject?: string | undefined } = {}) {
   const { onFocusCapture, trackSubmit } = useFormTracking("contact");
   const { t } = useI18n();
-  const [values, setValues] = useState(initial);
+  const [values, setValues] = useState({ ...initial, subject: initialSubject ?? "" });
   type FieldKey = keyof typeof initial;
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [loading, setLoading] = useState(false);
