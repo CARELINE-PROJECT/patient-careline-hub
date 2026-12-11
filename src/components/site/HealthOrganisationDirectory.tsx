@@ -3,7 +3,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SearchableFilter, type FilterOption } from "./SearchableFilter";
 import { Flag } from "./Flag";
@@ -58,9 +57,8 @@ export function HealthOrganisationDirectory({ filters }: { filters: Organisation
     return [...REGION_CODES.map(r => ({ value: r, text: c.regions[r] })), ...countries];
   }, [organisations, locale, c]);
   const typeOptions = meta.types.map(t => ({ value: t.code, text: c.types[t.code as keyof typeof c.types] ?? t.libelle }));
-  const active = Boolean(filters.q || filters.cat || filters.pays || filters.zone || filters.type || filters.mg);
+  const active = Boolean(filters.q || filters.cat || filters.pays || filters.zone || filters.type);
   const reset = () => { setQuery(""); update({ q: undefined, cat: undefined, pays: undefined, zone: undefined, type: undefined, mg: undefined }); };
-  const toggleCat = (code: string) => update({ cat: (cats.includes(code) ? cats.filter(x => x !== code) : [...cats, code]).join(",") || undefined });
   const count = (results.length === 1 ? c.ui.countOne : c.ui.count).replace("{n}", String(results.length)).replace("{total}", String(organisations.length));
 
   const controls = <div className="grid gap-4">
@@ -71,11 +69,8 @@ export function HealthOrganisationDirectory({ filters }: { filters: Organisation
       <SearchableFilter label={c.ui.country} allText={c.ui.allCountries} value={filters.pays ?? ""} options={countryOptions} onChange={v => update({ pays: v || undefined })} searchText={c.ui.searchInList} emptyText={c.ui.noOption} />
       <SearchableFilter label={c.ui.zone} allText={c.ui.allZones} value={filters.zone ?? ""} options={zoneOptions} onChange={v => update({ zone: v || undefined })} searchText={c.ui.searchInList} emptyText={c.ui.noOption} />
       <SearchableFilter label={c.ui.type} allText={c.ui.allTypes} value={filters.type ?? ""} options={typeOptions} onChange={v => update({ type: v || undefined })} searchText={c.ui.searchInList} emptyText={c.ui.noOption} />
-      <label className="flex min-h-10 items-center gap-3 self-end text-sm font-medium text-branddeep"><Switch checked={String(filters.mg) === "1" || filters.mg === true} onCheckedChange={v => update({ mg: v ? 1 : undefined })} />{c.ui.madagascar}</label>
+      <SearchableFilter label={c.ui.categories} allText="Toutes" value={cats[0] ?? ""} options={meta.categories.map(k => ({ value: k.code, text: `${c.categories[k.code as keyof typeof c.categories] ?? k.libelle} (${catCounts[k.code]})` }))} onChange={v => update({ cat: v || undefined })} searchText={c.ui.searchInList} emptyText={c.ui.noOption} />
     </div>
-    <fieldset><legend className="text-sm font-medium text-branddeep">{c.ui.categories}</legend>
-      <div className="mt-2 flex flex-wrap gap-2">{meta.categories.map(k => { const on = cats.includes(k.code); return <button key={k.code} type="button" aria-pressed={on} onClick={() => toggleCat(k.code)} className={`rounded-full border px-3 py-1.5 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-brand ${on ? "border-branddeep bg-branddeep text-primary-foreground" : "border-border bg-background text-foreground hover:border-brand"}`}>{c.categories[k.code as keyof typeof c.categories] ?? k.libelle} <span className="opacity-70">({catCounts[k.code]})</span></button>; })}</div>
-    </fieldset>
     {active && <Button type="button" variant="ghost" onClick={reset} className="justify-self-start"><RotateCcw aria-hidden="true" />{c.ui.reset}</Button>}
   </div>;
 
