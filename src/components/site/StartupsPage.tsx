@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Flag } from "./Flag";
 import { LocalizedLink } from "./LocalizedLink";
-import { StartupsBanner } from "./StartupsBanner";
 import { SearchableFilter } from "./SearchableFilter";
 import { Section } from "./primitives";
 
@@ -38,7 +37,6 @@ export function StartupsPage({ filters, descriptions }: { filters: StartupFilter
         {[{ value: items.length, text: c.startups }, { value: countries.length, text: c.countries }, { value: fields.size, text: c.domains }].map(s => <div key={s.text} className="border-s-2 border-brand ps-4"><dd className="font-display text-3xl text-branddeep">{s.value}</dd><dt className="text-sm text-muted-foreground">{s.text}</dt></div>)}
       </dl>
     </Section>
-    <StartupsBanner heading={false} />
     <Section className="py-8 md:py-10">
       <div className="grid gap-4 border-b border-border pb-6 sm:grid-cols-2 lg:grid-cols-4">
         <label className="grid gap-2 text-sm font-medium text-branddeep">{c.search}<span className="relative"><Search className="absolute start-3 top-3 size-4 text-muted-foreground" aria-hidden="true" /><Input type="search" value={filters.q ?? ""} onChange={e => update({ q: e.target.value })} className="h-10 ps-9" placeholder={c.search} /></span></label>
