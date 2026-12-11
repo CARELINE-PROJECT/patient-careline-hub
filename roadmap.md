@@ -100,3 +100,7 @@
 - [ ] 79 specialty pages with distinct images
 - [x] Logo affiché partout (header/footer)
 - [x] Bouton langue : sans globe, drapeau plus grand, nom pays visible
+
+## Current navigation request
+- [x] Replace Companies in header with Startup and retain Companies in footer.
+- [x] Append shared localized Security content after Services.

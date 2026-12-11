@@ -252,12 +252,14 @@ export function AuroraBackdrop({ invert }: { invert?: boolean }) {
 }
 
 export function PageHero({
+  titleAs: Title = "h1",
   eyebrow,
   title,
   lead,
   actions,
   children,
 }: {
+  titleAs?: "h1" | "h2";
   eyebrow?: string | undefined;
   title: string;
   lead?: string | undefined;
@@ -269,9 +271,9 @@ export function PageHero({
       <AuroraBackdrop />
       <div className="mx-auto w-full max-w-6xl">
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-        <h1 className="anim-rise mt-5 max-w-4xl font-display text-4xl leading-[1.08] tracking-tight text-branddeep sm:text-5xl md:text-[3.4rem]">
+        <Title className="anim-rise mt-5 max-w-4xl font-display text-4xl leading-[1.08] tracking-tight text-branddeep sm:text-5xl md:text-[3.4rem]">
           {title}
-        </h1>
+        </Title>
         {lead ? (
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {lead}

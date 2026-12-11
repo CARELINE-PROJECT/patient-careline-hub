@@ -43,7 +43,7 @@ export function Footer() {
       links: [
         { to: "/professionals", label: t("nav.professionals") },
         { to: "/specialties", label: specialtyPageCopy(locale).directory },
-        // { to: "/companies", label: t("footer.corpSolutions") },
+        { to: "/companies", label: t("nav.corporations") },
         { to: "/contact", label: t("footer.contactUs") },
       ],
     },

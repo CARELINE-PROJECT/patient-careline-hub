@@ -7,6 +7,7 @@ import { Section, SectionHeading } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { PartnerForm } from "@/components/forms/PartnerForm";
 import { PartnerRegistration } from "@/components/site/PartnerRegistration";
+import { SecurityContent } from "@/components/site/SecurityContent";
 import { administrativeServicesCopy } from "@/i18n/administrativeServices";
 
 export const Route = createFileRoute("/$locale/services")({
@@ -109,6 +110,8 @@ function Services() {
           <PartnerForm />
         </div>
       </Section>
+
+      <SecurityContent embedded />
     </>
   );
 }

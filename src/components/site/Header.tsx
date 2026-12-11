@@ -8,13 +8,14 @@ import { LocalizedLink } from "@/components/site/LocalizedLink";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { siteConfig } from "@/config/site";
 import { specialtyPageCopy } from "@/i18n/specialtyPages";
+import { startupCopy, startupPath } from "@/i18n/startups";
 import { humanitarianLabels } from "@/i18n/humanitarian";
 
 const navItems = [
   { to: "/how-it-works", key: "nav.howItWorks" },
   { to: "/specialties", key: "hero.specialties" },
   { to: "/services", key: "nav.services" },
-  { to: "/companies", key: "nav.corporations" },
+  { to: "/startups", key: "nav.corporations" },
   { to: "/humanitaire", key: "nav.security" },
   { to: "/contact", key: "nav.contact" },
 ] as const;
@@ -40,11 +41,11 @@ export function Header() {
           {navItems.map((item) => (
             <LocalizedLink
               key={item.to}
-              to={item.to}
+              to={item.to === "/startups" ? startupPath(locale) : item.to}
               activeProps={{ className: "bg-secondary text-branddeep" }}
               className="rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-branddeep"
             >
-              {item.to === "/specialties" ? specialtyPageCopy(locale).directory : item.to === "/humanitaire" ? humanitarianLabels[locale] : t(item.key)}
+              {item.to === "/startups" ? (locale === "fr" ? "Startup" : startupCopy(locale).ui.nav) : item.to === "/specialties" ? specialtyPageCopy(locale).directory : item.to === "/humanitaire" ? humanitarianLabels[locale] : t(item.key)}
             </LocalizedLink>
           ))}
         </nav>
@@ -75,11 +76,11 @@ export function Header() {
             {navItems.map((item) => (
               <LocalizedLink
                 key={item.to}
-                to={item.to}
+                to={item.to === "/startups" ? startupPath(locale) : item.to}
                 onClick={() => setOpen(false)}
                 className="rounded-xl px-3 py-3 text-sm font-medium text-branddeep hover:bg-secondary"
               >
-                {item.to === "/specialties" ? specialtyPageCopy(locale).directory : item.to === "/humanitaire" ? humanitarianLabels[locale] : t(item.key)}
+                {item.to === "/startups" ? (locale === "fr" ? "Startup" : startupCopy(locale).ui.nav) : item.to === "/specialties" ? specialtyPageCopy(locale).directory : item.to === "/humanitaire" ? humanitarianLabels[locale] : t(item.key)}
               </LocalizedLink>
             ))}
             <LocalizedLink
