@@ -41,3 +41,5 @@
 
 - Use ScrollingBanner for the four homepage strips (specialties, software, startups, associations), sharing bounded width, card finish and 35 px/s speed independent of item count; this prevents mismatched motion.
 - Reuse OrganisationIdentity for the humanitarian directory and homepage strip, preserving official logo provenance and fallback initials in one place.
+
+- Source homepage vendor flags from softwareBrands.countryCode and association flags from the directory headquarters country code; reuse Flag to avoid divergent country mappings.

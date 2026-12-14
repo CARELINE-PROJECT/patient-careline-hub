@@ -10,6 +10,7 @@ import { ResponsivePhoto } from "./ResponsivePhoto";
 import { LocalizedLink } from "./LocalizedLink";
 import { OrganisationIdentity } from "./OrganisationIdentity";
 import { ScrollingBanner, scrollingBannerCard } from "./ScrollingBanner";
+import { Flag } from "./Flag";
 
 export function SpecialtiesBanner() {
   const { locale } = useI18n();
@@ -32,6 +33,6 @@ export function AssociationsBanner() {
     link={{ to: "/humanitaire", hash: "organizations", label: humanitarianCopy(locale).directory }}
     renderItem={(o, duplicate) => <LocalizedLink to="/humanitaire" hash="organizations" tabIndex={duplicate ? -1 : 0} className={scrollingBannerCard} title={o.nom}>
       <OrganisationIdentity o={o} />
-      <span className="line-clamp-2 text-center text-sm font-medium leading-tight text-foreground">{o.nom}</span>
+      <span className="flex max-w-full items-center justify-center gap-1.5 text-sm font-medium leading-tight text-foreground"><Flag code={o.pays_siege_code} className="h-3.5 w-5 shrink-0" /><span className="line-clamp-2 min-w-0 text-center">{o.nom}</span></span>
     </LocalizedLink>} />;
 }
