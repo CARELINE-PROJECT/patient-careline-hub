@@ -7,6 +7,7 @@ import { Section, SectionHeading } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { PartnerForm } from "@/components/forms/PartnerForm";
 import { PartnerRegistration } from "@/components/site/PartnerRegistration";
+import { aiPowersCopy } from "@/i18n/aiPowers";
 import { AiPowersSection } from "@/components/site/AiPowersSection";
 import { SecurityContent } from "@/components/site/SecurityContent";
 import { administrativeServicesCopy } from "@/i18n/administrativeServices";
@@ -38,7 +39,7 @@ function Services() {
         <div className="absolute inset-0 -z-10 bg-branddeep/90" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl">
           <p className="text-sm font-medium text-aqua">Careline · {c.eyebrow}</p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight text-primary-foreground sm:text-5xl">{c.title}</h1>
+          <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight text-primary-foreground sm:text-5xl">{aiPowersCopy(locale).servicesTitle}</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/90 sm:text-lg">{c.lead}</p>
           <Button asChild size="lg" className="mt-6 h-auto min-h-11 max-w-full whitespace-normal bg-aqua px-5 py-3 text-branddeep hover:bg-aqua/90">
             <a href="#partner-contact">{c.cta}<ArrowRight aria-hidden="true" /></a>

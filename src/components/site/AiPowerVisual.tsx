@@ -1,24 +1,20 @@
+import { useI18n } from "@/i18n";
+import { aiPowersCopy } from "@/i18n/aiPowers";
 import { Bot, BrainCircuit, CalendarCheck, Cpu, Globe2, Languages, ShieldCheck, Sparkles, Workflow, Zap } from "lucide-react";
 
-const nodes = [
-  { icon: BrainCircuit, label: "IA" },
-  { icon: Bot, label: "Agents IA" },
-  { icon: Workflow, label: "API" },
-  { icon: CalendarCheck, label: "Agenda" },
-  { icon: Languages, label: "19 langues" },
-  { icon: ShieldCheck, label: "RGPD" },
-  { icon: Cpu, label: "Logiciels" },
-  { icon: Globe2, label: "24/7" },
-];
+const icons = [BrainCircuit, Bot, Workflow, CalendarCheck, Languages, ShieldCheck, Cpu, Globe2];
 
 /** Animated hero visual: Careline core powered by AI, software and AI agents. */
 export function AiPowerVisual() {
+  const { locale } = useI18n();
+  const copy = aiPowersCopy(locale);
+  const nodes = copy.nodes.map((label, i) => ({ label, icon: icons[i] ?? BrainCircuit }));
   const r = 36; // % radius of orbit
   return (
     <div
       className="ai-visual relative aspect-square w-full overflow-hidden rounded-[2rem] border border-border/70 bg-branddeep shadow-[0_40px_80px_-40px_rgba(16,49,56,0.55)]"
       role="img"
-      aria-label="Careline : IA, logiciels et agents IA connectés"
+      aria-label={copy.visualLabel}
     >
       <div className="ai-grid absolute inset-0" aria-hidden="true" />
       <div className="ai-glow absolute inset-0" aria-hidden="true" />
