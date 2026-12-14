@@ -9,8 +9,8 @@ import "./ScrollingBanner.css";
 export const scrollingBannerCard = "relative flex h-28 flex-col items-center justify-center gap-3 rounded-lg border border-border bg-card px-4 transition-colors hover:border-brand/50";
 
 /** One bounded strip and one pixels-per-second speed, independent of catalog length. */
-export function ScrollingBanner<T>({ id, title, items, itemKey, renderItem, link, note, heading = true }: {
-  id: string; title: string; items: readonly T[]; itemKey: (item: T) => string;
+export function ScrollingBanner<T>({ id, title, subtitle, items, itemKey, renderItem, link, note, heading = true }: {
+  id: string; title: string; subtitle?: string; items: readonly T[]; itemKey: (item: T) => string;
   renderItem: (item: T, duplicate: boolean) => ReactNode;
   link?: { to: string; label: string; hash?: string }; note?: string; heading?: boolean;
 }) {
@@ -55,7 +55,10 @@ export function ScrollingBanner<T>({ id, title, items, itemKey, renderItem, link
   return <section id={id} aria-label={title} className="relative overflow-x-clip border-y border-border/60 bg-secondary/60 px-5 py-8 sm:px-8 md:py-10">
     <div className="mx-auto w-full max-w-6xl">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        {heading && <h2 className="min-w-0 flex-1 basis-64 font-display text-2xl leading-tight text-branddeep sm:text-3xl">{title}</h2>}
+        {heading && <div className="min-w-0 flex-1 basis-64">
+          <h2 className="font-display text-2xl leading-tight text-branddeep sm:text-3xl">{title}</h2>
+          {subtitle && <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:text-base">{subtitle}</p>}
+        </div>}
         <div className="flex flex-wrap items-center gap-3">
           {link && <LocalizedLink to={link.to} {...(link.hash ? { hash: link.hash } : {})} className="inline-flex items-center gap-2 text-sm text-brand hover:underline">{link.label}<ArrowRight className="size-4" aria-hidden="true" /></LocalizedLink>}
           <div className="flex items-center gap-2" dir="ltr">

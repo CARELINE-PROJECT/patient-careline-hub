@@ -3,7 +3,7 @@ import { directorySpecialties } from "@/config/specialtyDirectory";
 import { specialtyPath, specialtyPhoto } from "@/content/specialtyDetail";
 import { specialtyLabels } from "@/i18n/specialties";
 import { specialtyPageCopy } from "@/i18n/specialtyPages";
-import { healthDirectoryCopy } from "@/i18n/healthDirectory";
+import { homeBannersCopy } from "@/i18n/homeBanners";
 import { humanitarianCopy } from "@/i18n/humanitarian";
 import { useOrganisations } from "@/hooks/useOrganisations";
 import { ResponsivePhoto } from "./ResponsivePhoto";
@@ -14,8 +14,9 @@ import { ScrollingBanner, scrollingBannerCard } from "./ScrollingBanner";
 export function SpecialtiesBanner() {
   const { locale } = useI18n();
   const c = specialtyPageCopy(locale);
+  const b = homeBannersCopy(locale);
   const labels = specialtyLabels[locale];
-  return <ScrollingBanner id="specialties-banner" title={`72 ${c.directory}`} items={directorySpecialties} itemKey={id => id}
+  return <ScrollingBanner id="specialties-banner" title={b.specialties.title} subtitle={b.specialties.subtitle} items={directorySpecialties} itemKey={id => id}
     link={{ to: "/specialties", label: c.title }}
     renderItem={(id, duplicate) => <LocalizedLink to={specialtyPath(id)} tabIndex={duplicate ? -1 : 0} className={scrollingBannerCard} title={labels[id]}>
       <ResponsivePhoto id={specialtyPhoto(id)} decorative sizes="136px" className="h-10 w-32 rounded-sm object-cover" />
@@ -26,8 +27,8 @@ export function SpecialtiesBanner() {
 export function AssociationsBanner() {
   const { locale } = useI18n();
   const { organisations } = useOrganisations();
-  const c = healthDirectoryCopy(locale);
-  return <ScrollingBanner id="associations-banner" title={`${organisations.length} ${c.ui.title}`} items={organisations} itemKey={o => o.id}
+  const b = homeBannersCopy(locale);
+  return <ScrollingBanner id="associations-banner" title={b.associations.title} subtitle={b.associations.subtitle} items={organisations} itemKey={o => o.id}
     link={{ to: "/humanitaire", hash: "organizations", label: humanitarianCopy(locale).directory }}
     renderItem={(o, duplicate) => <LocalizedLink to="/humanitaire" hash="organizations" tabIndex={duplicate ? -1 : 0} className={scrollingBannerCard} title={o.nom}>
       <OrganisationIdentity o={o} />
