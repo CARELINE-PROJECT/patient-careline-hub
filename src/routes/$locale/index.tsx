@@ -34,6 +34,7 @@ import {
 import { CTASection } from "@/components/site/CTASection";
 import { SoftwarePartners } from "@/components/site/SoftwarePartners";
 import { StartupsBanner } from "@/components/site/StartupsBanner";
+import { SpecialtiesBanner, AssociationsBanner } from "@/components/site/HomeDirectoryBanners";
 
 export const Route = createFileRoute("/$locale/")({
   staticData: { sitemap: true },
@@ -176,8 +177,10 @@ function Home() {
         </Section>
       )}
 
+      <SpecialtiesBanner />
       <SoftwarePartners />
       <StartupsBanner />
+      <AssociationsBanner />
 
       {/* How it works */}
       <Section tone="muted">

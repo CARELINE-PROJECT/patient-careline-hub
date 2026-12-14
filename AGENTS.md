@@ -11,7 +11,7 @@
 
 - Keep official company identity in siteConfig, with localized legal identity overrides in i18n/company and shared contact rendering, so public pages cannot drift between languages. Public contact stays email-only: never display phone numbers.
 - Keep software vendor data and asset provenance in a shared catalog and render the localized homepage strip separately; this keeps vendor identities distinct from confirmed integrations.
-- Keep the health-organization directory and official-logo provenance in a separate shared catalog, rendered only on the Humanitaire page (global banner removed at owner request); listing an organization must never infer a partnership or endorsement.
+- Keep the health-organization directory and official-logo provenance in a separate shared catalog, rendered as a directory on Humanitaire and a homepage-only scrolling strip (no global footer banner); listing an organization must never infer a partnership or endorsement.
 - Keep practitioner registration terms in a shared configuration separate from administrative service pricing, and use shared administrative-service copy for practitioner benefits, homepage service summaries and metadata to prevent contradictory offer claims.
 - Resolve Lovable asset pointers through the shared publicAssetUrl helper against the working Lovable published origin; the externally hosted custom domain does not serve the asset gateway.
 - Reuse the canonical specialty IDs and translations for the public directory; keep patient guide content, source provenance and verified video IDs separate from route presentation to avoid inconsistent medical claims.
@@ -38,3 +38,6 @@
 
 - Render security information through shared SecurityContent on Security and after Services; use a secondary heading when embedded to preserve one primary heading and identical localized content.
 - Read the 301-organisation humanitarian directory only through useOrganisations(); filtering rules live in config/healthOrganisations so the JSON source can later become a database table without touching components.
+
+- Use ScrollingBanner for the four homepage strips (specialties, software, startups, associations), sharing bounded width, card finish and 35 px/s speed independent of item count; this prevents mismatched motion.
+- Reuse OrganisationIdentity for the humanitarian directory and homepage strip, preserving official logo provenance and fallback initials in one place.

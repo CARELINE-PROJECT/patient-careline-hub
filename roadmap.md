@@ -109,3 +109,8 @@
 - [x] Filterable 301-organisation directory on Humanitaire
 - [x] Startup banner title: « Les start-up qui transforment la médecine dans le monde, connectés avec Careline »
 - [x] Humanitaire title: « La santé pour tous, sans frontières, connectés avec Careline »
+
+## Homepage banner harmonization
+- [x] Share partner-style bounded scrolling, speed, card finish and controls across all four homepage banners.
+- [x] Add all 72 specialties above partners and all 301 associations after startups, using existing images/logos and localized directory links.
+- [x] Verify desktop/mobile scrolling, pause, continuity, directory links and reduced-motion behavior.

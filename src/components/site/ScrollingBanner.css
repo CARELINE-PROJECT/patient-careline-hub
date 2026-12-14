@@ -1,0 +1,5 @@
+.banner-scroll {
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+}
+.banner-scroll::-webkit-scrollbar { display: none; }
