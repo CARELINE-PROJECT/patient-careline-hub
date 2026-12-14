@@ -127,3 +127,4 @@
 - [x] Ajouter des visuels rassurants et un bloc « confidentialité dès la conception ».
 - [x] Présenter SOC 2 Type I/II et les normes ISO comme exigences et objectifs, sans certification revendiquée, dans les 19 langues.
 - [x] Start-up page: remove the 835 / 57 / 16 statistics block and the number from the title so the search bars sit higher; title harmonized in all 19 languages.
+- [x] Specialties page: remove the highlighted "Laser des yeux Ophtalmologiste" banner from the first line and keep it as the first card of the directory grid below.
