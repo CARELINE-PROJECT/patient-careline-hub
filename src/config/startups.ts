@@ -3,6 +3,7 @@ import taxonomy from "../data/startup-taxonomy.json";
 import logos from "../data/logos.json";
 import siteStatus from "../data/site-status.json";
 import { publicAssetUrl } from "../lib/assets";
+import { interleaveByGroup } from "../lib/interleave";
 
 export interface Startup {
   slug: string;
@@ -43,16 +44,8 @@ export function matchesStartup(s: Startup, filters: StartupFilters): boolean {
     (!filters.q || s.name.toLocaleLowerCase().includes(filters.q.trim().toLocaleLowerCase()));
 }
 
-/** Round-robin across regions after prioritizing featured entries within each region. */
+/** Round-robin across countries so the scrolling strip shows many countries in a row. */
 export function startupBannerItems(items = visibleStartups()): Startup[] {
   const withLogos = items.filter(s => startupLogos[s.slug]);
-  const source = withLogos.length ? withLogos : items;
-  const groups = startupTaxonomy.continents.map(c => source.filter(s => s.continent === c.key).sort((a, b) => Number(b.featured) - Number(a.featured)));
-  const out: Startup[] = [];
-  let index = 0;
-  while (groups.some(g => g[index])) {
-    for (const group of groups) { const entry = group[index]; if (entry) out.push(entry); }
-    index++;
-  }
-  return out;
+  return interleaveByGroup(withLogos.length ? withLogos : items, s => s.country.code);
 }

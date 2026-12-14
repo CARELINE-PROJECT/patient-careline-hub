@@ -1,5 +1,6 @@
 import data from "@/data/organisations-sante-careline.json";
 import { z } from "zod";
+import { interleaveByGroup } from "@/lib/interleave";
 
 export interface Organisation {
   id: string; nom: string; pays_siege: string; pays_siege_code: string; continent_siege: string;
@@ -57,3 +58,9 @@ export function filterOrganisations(list: Organisation[], f: OrganisationFilters
   const byName = (a: Organisation, b: Organisation) => normalize(a.nom) < normalize(b.nom) ? -1 : normalize(a.nom) > normalize(b.nom) ? 1 : 0;
   return out.sort(f.tri === "pays" ? (a, b) => (a.pays_siege < b.pays_siege ? -1 : a.pays_siege > b.pays_siege ? 1 : byName(a, b)) : byName);
 }
+
+/**
+ * Homepage strip order: organisations are mixed so the scrolling strip shows
+ * many countries in a row, and two from the same country never sit together.
+ */
+export const bannerOrganisationOrder = (list: Organisation[]) => interleaveByGroup(list, (o) => o.pays_siege_code);

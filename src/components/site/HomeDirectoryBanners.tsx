@@ -11,6 +11,7 @@ import { LocalizedLink } from "./LocalizedLink";
 import { OrganisationIdentity } from "./OrganisationIdentity";
 import { ScrollingBanner, scrollingBannerCard } from "./ScrollingBanner";
 import { Flag } from "./Flag";
+import { bannerOrganisationOrder } from "@/config/healthOrganisations";
 
 export function SpecialtiesBanner() {
   const { locale } = useI18n();
@@ -29,7 +30,7 @@ export function AssociationsBanner() {
   const { locale } = useI18n();
   const { organisations } = useOrganisations();
   const b = homeBannersCopy(locale);
-  return <ScrollingBanner id="associations-banner" title={b.associations.title} subtitle={b.associations.subtitle} items={organisations} itemKey={o => o.id}
+  return <ScrollingBanner id="associations-banner" title={b.associations.title} subtitle={b.associations.subtitle} items={bannerOrganisationOrder(organisations)} itemKey={o => o.id}
     link={{ to: "/humanitaire", hash: "organizations", label: humanitarianCopy(locale).directory }}
     renderItem={(o, duplicate) => <LocalizedLink to="/humanitaire" hash="organizations" tabIndex={duplicate ? -1 : 0} className={scrollingBannerCard} title={o.nom}>
       <OrganisationIdentity o={o} banner />

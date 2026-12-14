@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { startupRecords, isStartupVisible, visibleStartups, matchesStartup } from "./startups";
+import { startupRecords, isStartupVisible, visibleStartups, matchesStartup, startupBannerItems } from "./startups";
+import { hasNoAdjacentGroup } from "../lib/interleave";
 
 test("the supplied catalog preserves all 842 distinct startup records", () => {
   expect(startupRecords).toHaveLength(842);
@@ -24,4 +25,9 @@ test("country, continent, domain and company-name filters combine", () => {
   expect(matchesStartup(entry, { domaine: "ophtalmologie", continent: "moyen-orient", pays: "IL", q: "BELKIN" })).toBe(true);
   expect(matchesStartup(entry, { pays: "FR" })).toBe(false);
   expect(matchesStartup(entry, { domaine: "neurotech" })).toBe(false);
+});
+test("the startup banner mixes countries instead of grouping them", () => {
+  const items = startupBannerItems().slice(0, 42);
+  expect(new Set(items.map(s => s.country.code)).size).toBeGreaterThanOrEqual(30);
+  expect(hasNoAdjacentGroup(items, s => s.country.code)).toBe(true);
 });

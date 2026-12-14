@@ -115,3 +115,4 @@
 - [x] Add all 72 specialties above partners and all 301 associations after startups, using existing images/logos and localized directory links.
 - [x] Verify desktop/mobile scrolling, pause, continuity, directory links and reduced-motion behavior.
 - [x] Homepage: four banner titles replaced with the owner wording plus a smaller sub-title each, translated in all 19 languages; verified fr/en/he/ar/zh/es/hi and mobile.
+- [x] Homepage banners: mix countries instead of grouping them, so several countries appear in a row while scrolling; verified DOM order and tests.

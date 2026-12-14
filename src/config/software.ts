@@ -1,4 +1,5 @@
 import { publicAssetUrl } from "@/lib/assets";
+import { interleaveByGroup } from "@/lib/interleave";
 import logo1 from "@/assets/software/logo-maiia.ico.asset.json";
 import logo2 from "@/assets/software/logo-keldoc.png.asset.json";
 import logo3 from "@/assets/software/logo-clickdoc.png.asset.json";
@@ -113,3 +114,15 @@ export const softwareDisplay = {
   onlyConnected: false,
   connectedIds: [] as string[], // brand `name` values with a confirmed connection
 };
+
+/**
+ * Homepage strip order: vendors are mixed so the scrolling strip shows many
+ * countries in a row, and two vendors from the same country never sit together.
+ */
+export function softwareBannerBrands() {
+  // "Compatible avec" mode: only software with a confirmed, working connection.
+  const brands = softwareDisplay.onlyConnected
+    ? softwareBrands.filter((brand) => softwareDisplay.connectedIds.includes(brand.name))
+    : softwareBrands;
+  return interleaveByGroup(brands, (brand) => brand.countryCode);
+}

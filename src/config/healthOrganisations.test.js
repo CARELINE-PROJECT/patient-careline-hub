@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { filterOrganisations, getOrganisations } from "./healthOrganisations";
+import { filterOrganisations, getOrganisations, bannerOrganisationOrder } from "./healthOrganisations";
+import { hasNoAdjacentGroup } from "../lib/interleave";
 
 const { organisations } = getOrganisations();
 describe("health organisation directory", () => {
@@ -18,4 +19,11 @@ describe("health organisation directory", () => {
     const r = filterOrganisations(organisations, { pays: "FR", mg: "1" });
     expect(r.length).toBeGreaterThan(0); expect(r.every(o => o.pays_siege_code === "FR" && o.active_madagascar)).toBe(true);
   });
+});
+
+test("the associations banner mixes countries instead of grouping them", () => {
+  const order = bannerOrganisationOrder(organisations);
+  expect(order).toHaveLength(301);
+  expect(hasNoAdjacentGroup(order, o => o.pays_siege_code)).toBe(true);
+  expect(new Set(order.slice(0, 42).map(o => o.pays_siege_code)).size).toBeGreaterThanOrEqual(30);
 });
