@@ -20,7 +20,6 @@ export function StartupsPage({ filters, descriptions }: { filters: StartupFilter
     const first = startupCountry(a, locale), second = startupCountry(b, locale);
     return first < second ? -1 : first > second ? 1 : 0;
   });
-  const fields = new Set(items.map(s => s.domain));
   const tally = (pick: (s: (typeof items)[number]) => string) => items.reduce<Record<string, number>>((acc, s) => { const k = pick(s); acc[k] = (acc[k] ?? 0) + 1; return acc; }, {});
   const byContinent = tally(s => s.continent), byCountry = tally(s => s.country.code), byDomain = tally(s => s.domain);
   const count = items.filter(s => matchesStartup(s, filters)).length;
@@ -32,14 +31,11 @@ export function StartupsPage({ filters, descriptions }: { filters: StartupFilter
   const label = (type: "domains" | "continents", key: string) => copy[type][key] ?? startupTaxonomy[type].find(d => d.key === key)?.[locale === "fr" ? "fr" : "en"] ?? key;
 
   return <article>
-    <Section className="py-8 md:py-10">
+    <Section className="pb-2 pt-8 md:pb-3 md:pt-10">
       <h1 className="max-w-4xl font-display text-3xl leading-tight text-branddeep sm:text-4xl">{c.title}</h1>
-      <p className="mt-5 max-w-4xl leading-relaxed text-muted-foreground">{c.intro}</p>
-      <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
-        {[{ value: items.length, text: c.startups }, { value: countries.length, text: c.countries }, { value: fields.size, text: c.domains }].map(s => <div key={s.text} className="border-s-2 border-brand ps-4"><dd className="font-display text-3xl text-branddeep">{s.value}</dd><dt className="text-sm text-muted-foreground">{s.text}</dt></div>)}
-      </dl>
+      <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">{c.intro}</p>
     </Section>
-    <Section className="py-8 md:py-10">
+    <Section className="pb-8 pt-2 md:pb-10 md:pt-3">
       <div className="grid gap-4 border-b border-border pb-6 sm:grid-cols-2 lg:grid-cols-4">
         <label className="grid gap-2 text-sm font-medium text-branddeep">{c.search}<span className="relative"><Search className="absolute start-3 top-3 size-4 text-muted-foreground" aria-hidden="true" /><Input type="search" value={filters.q ?? ""} onChange={e => update({ q: e.target.value })} className="h-10 ps-9" placeholder={c.search} /></span></label>
         {([{ key: "continent", title: c.continent, options: startupTaxonomy.continents.map(d => ({ value: d.key, text: `${label("continents", d.key)} (${byContinent[d.key] ?? 0})` })) }, { key: "pays", title: c.country, options: countries.map(code => ({ value: code, text: `${startupCountry(code, locale)} (${byCountry[code] ?? 0})`, flag: code })) }, { key: "domaine", title: c.domain, options: startupTaxonomy.domains.map(d => ({ value: d.key, text: `${label("domains", d.key)} (${byDomain[d.key] ?? 0})` })) }] as const).map(f => <SearchableFilter key={f.key} label={f.title} allText={c.all} value={filters[f.key] ?? ""} options={f.options} onChange={v => update({ [f.key]: v })} searchText={locale === "fr" ? "Rechercher…" : "Search…"} />)}
