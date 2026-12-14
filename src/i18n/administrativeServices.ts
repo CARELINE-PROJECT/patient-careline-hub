@@ -3,7 +3,7 @@ import type { LocaleCode } from "./types";
 
 const fr = {
   eyebrow: "Nos services administratifs",
-  title: "Service administratif et logiciel, des professionnels de santé",
+  title: "Service administratif et logiciel IA, pour les professionnels de santé et patients du monde entier.",
   lead: "Careline gère la prise de rendez-vous, les confirmations et le suivi administratif de vos patients, avec des équipes formées et des outils traçables. Vous gardez le contrôle de votre agenda et continuez à utiliser vos outils habituels de gestion des rendez-vous, en toute simplicité.",
   metaServicesTitle: "Service administratif et logiciel pour les professionnels de santé | Careline",
   metaServicesDescription: "Careline gère la prise de rendez-vous, les confirmations et le suivi administratif de vos patients, avec des équipes formées et des outils traçables.",
