@@ -8,6 +8,9 @@ import "./ScrollingBanner.css";
 
 export const scrollingBannerCard = "relative flex h-28 flex-col items-center justify-center gap-3 rounded-lg border border-border bg-card px-4 transition-colors hover:border-brand/50";
 
+/** Same card height as the other strips, but the photo fills the card edge to edge. */
+export const scrollingBannerPhotoCard = "relative flex h-28 w-full flex-col justify-end overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-brand/50";
+
 /** One bounded strip and one pixels-per-second speed, independent of catalog length. */
 export function ScrollingBanner<T>({ id, title, subtitle, items, itemKey, renderItem, link, note, heading = true }: {
   id: string; title: string; subtitle?: string; items: readonly T[]; itemKey: (item: T) => string;

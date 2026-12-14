@@ -9,7 +9,7 @@ import { useOrganisations } from "@/hooks/useOrganisations";
 import { ResponsivePhoto } from "./ResponsivePhoto";
 import { LocalizedLink } from "./LocalizedLink";
 import { OrganisationIdentity } from "./OrganisationIdentity";
-import { ScrollingBanner, scrollingBannerCard } from "./ScrollingBanner";
+import { ScrollingBanner, scrollingBannerCard, scrollingBannerPhotoCard } from "./ScrollingBanner";
 import { Flag } from "./Flag";
 import { bannerOrganisationOrder } from "@/config/healthOrganisations";
 
@@ -20,9 +20,10 @@ export function SpecialtiesBanner() {
   const labels = specialtyLabels[locale];
   return <ScrollingBanner id="specialties-banner" title={b.specialties.title} subtitle={b.specialties.subtitle} items={directorySpecialties} itemKey={id => id}
     link={{ to: "/specialties", label: c.title }}
-    renderItem={(id, duplicate) => <LocalizedLink to={specialtyPath(id)} tabIndex={duplicate ? -1 : 0} className={scrollingBannerCard} title={labels[id]}>
-      <ResponsivePhoto id={specialtyPhoto(id)} decorative sizes="136px" className="h-10 w-32 rounded-sm object-cover" />
-      <span className="line-clamp-2 text-center text-sm font-medium leading-tight text-foreground">{labels[id]}</span>
+    renderItem={(id, duplicate) => <LocalizedLink to={specialtyPath(id)} tabIndex={duplicate ? -1 : 0} className={scrollingBannerPhotoCard} title={labels[id]}>
+      <ResponsivePhoto id={specialtyPhoto(id)} decorative sizes="176px" className="absolute inset-0 h-full w-full object-cover" />
+      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-branddeep/95 via-branddeep/55 to-transparent" />
+      <span className="relative line-clamp-2 px-3 pb-2.5 text-center text-sm font-medium leading-tight text-primary-foreground">{labels[id]}</span>
     </LocalizedLink>} />;
 }
 
