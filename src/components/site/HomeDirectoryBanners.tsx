@@ -32,7 +32,7 @@ export function AssociationsBanner() {
   return <ScrollingBanner id="associations-banner" title={b.associations.title} subtitle={b.associations.subtitle} items={organisations} itemKey={o => o.id}
     link={{ to: "/humanitaire", hash: "organizations", label: humanitarianCopy(locale).directory }}
     renderItem={(o, duplicate) => <LocalizedLink to="/humanitaire" hash="organizations" tabIndex={duplicate ? -1 : 0} className={scrollingBannerCard} title={o.nom}>
-      <OrganisationIdentity o={o} />
+      <OrganisationIdentity o={o} banner />
       <span className="flex max-w-full items-center justify-center gap-1.5 text-sm font-medium leading-tight text-foreground"><Flag code={o.pays_siege_code} className="h-3.5 w-5 shrink-0" /><span className="line-clamp-2 min-w-0 text-center">{o.nom}</span></span>
     </LocalizedLink>} />;
 }

@@ -4,6 +4,7 @@ import { startupBannerItems, startupLogos } from "@/config/startups";
 import { homeBannersCopy } from "@/i18n/homeBanners";
 import { LocalizedLink } from "./LocalizedLink";
 import { Flag } from "./Flag";
+import { BannerLogo } from "./BannerLogo";
 import { ScrollingBanner, scrollingBannerCard } from "./ScrollingBanner";
 
 export function StartupsBanner({ heading = true }: { heading?: boolean }) {
@@ -14,7 +15,7 @@ export function StartupsBanner({ heading = true }: { heading?: boolean }) {
   return <ScrollingBanner id="startup-banner" title={b.startups.title} subtitle={b.startups.subtitle} heading={heading} items={items} itemKey={s => s.slug}
     link={{ to: startupPath(locale), label: c.explore }}
     renderItem={(s, duplicate) => <LocalizedLink to={startupPath(locale)} hash={s.slug} tabIndex={duplicate ? -1 : 0} className={scrollingBannerCard} title={s.name}>
-      <span className="flex h-10 w-full items-center justify-center">{startupLogos[s.slug] ? <img src={startupLogos[s.slug]?.src} alt="" width={136} height={40} loading="lazy" className="h-10 w-full object-contain" /> : <span className="font-display text-lg text-branddeep">{s.name.slice(0, 2)}</span>}</span>
+      <BannerLogo src={startupLogos[s.slug]?.src} fallback={s.name.slice(0, 2)} />
       <span className="flex max-w-full items-center gap-1.5 text-sm font-medium text-foreground"><Flag code={s.country.code} className="h-3.5 w-5 shrink-0" /><span className="truncate">{s.name}</span></span>
       <span className="sr-only">{startupCountry(s.country.code, locale)}</span>
     </LocalizedLink>} />;

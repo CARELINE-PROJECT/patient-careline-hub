@@ -43,3 +43,4 @@
 - Reuse OrganisationIdentity for the humanitarian directory and homepage strip, preserving official logo provenance and fallback initials in one place.
 
 - Source homepage vendor flags from softwareBrands.countryCode and association flags from the directory headquarters country code; reuse Flag to avoid divergent country mappings.
+- Render homepage vendor, startup and association logos through BannerLogo with one fixed display area and object-contain; keep the humanitarian directory identity variant separate so banner sizing does not alter directory cards.
