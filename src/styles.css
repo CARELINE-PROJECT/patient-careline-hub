@@ -223,3 +223,18 @@
     }
   }
 }
+
+/* Hero AI power visual */
+.ai-grid { background-image: linear-gradient(color-mix(in oklab, var(--primary-foreground) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--primary-foreground) 7%, transparent) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(circle at center, black 30%, transparent 75%); }
+.ai-glow { background: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--brand) 55%, transparent), transparent 55%); animation: ai-breathe 4s ease-in-out infinite; }
+.ai-ring { fill: none; stroke: color-mix(in oklab, var(--primary-foreground) 30%, transparent); stroke-width: 0.25; stroke-dasharray: 1.5 2; transform-origin: 50px 50px; animation: ai-spin 40s linear infinite; }
+.ai-ring-rev { animation-direction: reverse; animation-duration: 25s; }
+.ai-beam { stroke: color-mix(in oklab, var(--brand) 70%, white); stroke-width: 0.2; opacity: 0.45; }
+.ai-spark { fill: white; filter: drop-shadow(0 0 1.5px white); }
+.ai-node { animation: ai-bob 3.2s ease-in-out infinite; }
+.ai-core { box-shadow: 0 0 0 10px color-mix(in oklab, var(--brand) 25%, transparent), 0 0 60px 10px color-mix(in oklab, var(--brand) 60%, transparent); animation: ai-pulse 2.4s ease-in-out infinite; }
+@keyframes ai-spin { to { transform: rotate(360deg); } }
+@keyframes ai-breathe { 50% { opacity: 0.6; transform: scale(1.08); } }
+@keyframes ai-bob { 50% { margin-top: -4px; } }
+@keyframes ai-pulse { 50% { box-shadow: 0 0 0 18px color-mix(in oklab, var(--brand) 10%, transparent), 0 0 90px 20px color-mix(in oklab, var(--brand) 70%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .ai-ring, .ai-glow, .ai-node, .ai-core { animation: none; } }

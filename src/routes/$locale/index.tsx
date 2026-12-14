@@ -15,6 +15,7 @@ import {
   Stethoscope,
   Users,
 } from "lucide-react";
+import { AiPowerVisual } from "@/components/site/AiPowerVisual";
 import { ResponsivePhoto } from "@/components/site/ResponsivePhoto";
 import { useI18n } from "@/i18n";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
@@ -132,28 +133,8 @@ function Home() {
             </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md pb-8 lg:max-w-sm">
-            <div className="overflow-hidden rounded-[2rem] border border-border/70 shadow-[0_40px_80px_-40px_rgba(16,49,56,0.55)]">
-              <ResponsivePhoto id="coordinatrice-careline-rendez-vous-ophtalmologiste" priority sizes="(min-width: 1024px) 24rem, 100vw" className="h-60 w-full object-cover sm:h-72 lg:h-80" />
-            </div>
-            <Glass className="anim-float absolute bottom-0 left-4 w-[17rem] max-w-[calc(100%-2rem)] p-4 sm:left-auto sm:right-0">
-              <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                {t("hero.cardTitle")}
-              </p>
-              <p className="mt-2 font-display text-lg text-branddeep">{t("hero.matched")}</p>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                <span className="rounded-full bg-secondary px-3 py-1 text-brand">
-                  {t("hero.inClinic")}
-                </span>
-                <span className="rounded-full bg-secondary px-3 py-1 text-brand">
-                  {t("hero.teleconsult")}
-                </span>
-                <span className="rounded-full bg-secondary px-3 py-1 text-brand">
-                  {t("hero.inDays")}
-                </span>
-              </div>
-              <p className="mt-3 text-[0.7rem] text-muted-foreground">{t("hero.demoNote")}</p>
-            </Glass>
+          <div className="relative mx-auto w-full max-w-md lg:max-w-sm">
+            <AiPowerVisual />
           </div>
         </div>
       </section>
