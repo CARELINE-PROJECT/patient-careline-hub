@@ -45,3 +45,4 @@
 - Source homepage vendor flags from softwareBrands.countryCode and association flags from the directory headquarters country code; reuse Flag to avoid divergent country mappings.
 - Render homepage vendor, startup and association logos through BannerLogo with one fixed display area and object-contain; keep the humanitarian directory identity variant separate so banner sizing does not alter directory cards.
 - Order homepage banner items with interleaveByGroup so consecutive cards come from different countries; keep that ordering in the catalog module (softwareBannerBrands, bannerOrganisationOrder, startupBannerItems) so it stays testable.
+- Default ResponsivePhoto to top-aligned framing with explicit per-image overrides; specialty banner photos use contain to preserve complete faces at the shared card height.

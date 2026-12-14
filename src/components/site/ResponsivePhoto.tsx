@@ -1,5 +1,6 @@
 import { photoSize, photoSrcSet, photoUrl, type PhotoId } from "@/lib/photos";
 import { usePhotoAlt } from "@/i18n/imageAlts";
+import { cn } from "@/lib/utils";
 
 /**
  * <picture> with WebP sources, JPG fallback, explicit width/height and
@@ -33,7 +34,7 @@ export function ResponsivePhoto({
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
         {...(priority ? { fetchPriority: "high" as const } : {})}
-        className={className}
+        className={cn("object-top", className)}
       />
     </picture>
   );

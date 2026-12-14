@@ -42,7 +42,7 @@ function Specialties() {
         <p role="status" className="mt-3 text-sm text-muted-foreground">{specialtyUi[locale].results.replace("{count}", String(matches.length))}</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {matches.map((id) => <article key={id} className="overflow-hidden rounded-lg border border-border bg-card">
-            <ResponsivePhoto id={specialtyPhoto(id)} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-28 w-full object-cover object-center" />
+            <ResponsivePhoto id={specialtyPhoto(id)} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-28 w-full object-cover" />
             <div className="p-4">
               <h2 className="min-h-12 font-display text-lg leading-snug text-branddeep"><LocalizedLink to={specialtyPath(id)} className="hover:underline">{labels[id]}</LocalizedLink></h2>
               <Button asChild variant="link" className="mt-1 h-auto justify-start whitespace-normal px-0 text-start">

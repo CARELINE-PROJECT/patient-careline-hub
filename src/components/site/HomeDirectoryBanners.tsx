@@ -21,7 +21,7 @@ export function SpecialtiesBanner() {
   return <ScrollingBanner id="specialties-banner" title={b.specialties.title} subtitle={b.specialties.subtitle} items={directorySpecialties} itemKey={id => id}
     link={{ to: "/specialties", label: c.title }}
     renderItem={(id, duplicate) => <LocalizedLink to={specialtyPath(id)} tabIndex={duplicate ? -1 : 0} className={scrollingBannerPhotoCard} title={labels[id]}>
-      <ResponsivePhoto id={specialtyPhoto(id)} decorative sizes="176px" className="absolute inset-0 h-full w-full object-cover" />
+      <ResponsivePhoto id={specialtyPhoto(id)} decorative sizes="176px" className="absolute inset-0 h-full w-full object-contain" />
       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-branddeep/95 via-branddeep/55 to-transparent" />
       <span className="relative line-clamp-2 px-3 pb-2.5 text-center text-sm font-medium leading-tight text-primary-foreground">{labels[id]}</span>
     </LocalizedLink>} />;
