@@ -2,8 +2,9 @@ import { Globe2, Lock, ShieldCheck } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
 import { securityFocusCopy } from "@/i18n/securityFocus";
-import { FeatureCard, PageHero, Photo, Reveal, Section } from "@/components/site/primitives";
+import { FeatureCard, PageHero, Section } from "@/components/site/primitives";
 import { HeroActions } from "@/components/site/HeroActions";
+import { SecurityAssurance } from "@/components/site/SecurityAssurance";
 
 export function SecurityContent({ embedded = false }: { embedded?: boolean }) {
   const { t, locale } = useI18n();
@@ -56,6 +57,7 @@ export function SecurityContent({ embedded = false }: { embedded?: boolean }) {
           </div>
         </div>
       </PageHero>
+      <SecurityAssurance />
       <Section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((n) => (
@@ -67,13 +69,6 @@ export function SecurityContent({ embedded = false }: { embedded?: boolean }) {
             />
           ))}
         </div>
-        <Reveal className="mt-10">
-          <Photo
-            photo="securite-donnees-careline-protection"
-            className="mx-auto max-w-3xl"
-            imgClassName="h-52 object-[50%_45%] lg:h-64"
-          />
-        </Reveal>
         <div className="mt-8 flex flex-wrap gap-3">
           <LocalizedLink
             to="/legal/privacy"

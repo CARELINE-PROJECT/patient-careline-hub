@@ -122,3 +122,7 @@
 - [x] Placer Services avant Spécialités dans le header, sur ordinateur et mobile.
 - [x] Placer le bloc Technologies Careline au-dessus des photos de la page Services.
 - [x] Ajouter les capacités IA développées et intégrées par Careline dans « Nos moyens » de la page Étapes, traduites dans les 19 langues.
+
+## Sécurité sur Services
+- [x] Ajouter des visuels rassurants et un bloc « confidentialité dès la conception ».
+- [x] Présenter SOC 2 Type I/II et les normes ISO comme exigences et objectifs, sans certification revendiquée, dans les 19 langues.
