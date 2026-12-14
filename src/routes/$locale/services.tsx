@@ -48,6 +48,8 @@ function Services() {
         </div>
       </section>
 
+      <AiPowersSection locale={locale} />
+
       <Section className="pb-6 md:pb-8">
         <div className="mb-8 grid gap-4 sm:grid-cols-3">
           {(["services-equipe-joyeuse", "services-accueil-colore", "services-coordination-coloree"] as const).map((id) => (
@@ -80,8 +82,6 @@ function Services() {
           })}
         </div>
       </Section>
-
-      <AiPowersSection locale={locale} />
 
       <Section tone="deep">
         <SectionHeading title={c.independenceTitle} invert />

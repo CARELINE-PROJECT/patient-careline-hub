@@ -75,7 +75,7 @@ function HowItWorks() {
           </ol>
         </div>
       </Section>
-      <AboutContent showIntro />
+      <AboutContent showIntro showAiPowers />
       <CTASection />
     </>
   );

@@ -117,3 +117,8 @@
 - [x] Homepage: four banner titles replaced with the owner wording plus a smaller sub-title each, translated in all 19 languages; verified fr/en/he/ar/zh/es/hi and mobile.
 - [x] Homepage banners: mix countries instead of grouping them, so several countries appear in a row while scrolling; verified DOM order and tests.
 - [x] Spécialités : ne pas couper les visages
+
+## Navigation et page Services
+- [x] Placer Services avant Spécialités dans le header, sur ordinateur et mobile.
+- [x] Placer le bloc Technologies Careline au-dessus des photos de la page Services.
+- [x] Ajouter les capacités IA développées et intégrées par Careline dans « Nos moyens » de la page Étapes, traduites dans les 19 langues.

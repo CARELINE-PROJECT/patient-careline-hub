@@ -3,8 +3,9 @@ import { DemoNote, Glass, Photo, Reveal, Section } from "@/components/site/primi
 import { operationsCopy } from "@/i18n/operations";
 import optilineLogo from "@/assets/optiline-mada-logo.png.asset.json";
 import { publicAssetUrl } from "@/lib/assets";
+import { AiPowersContent } from "@/components/site/AiPowersSection";
 
-export function AboutContent({ showIntro = false }: { showIntro?: boolean }) {
+export function AboutContent({ showIntro = false, showAiPowers = false }: { showIntro?: boolean; showAiPowers?: boolean }) {
   const { t, locale } = useI18n();
   const ops = operationsCopy[locale] ?? operationsCopy.en;
 
@@ -114,6 +115,7 @@ export function AboutContent({ showIntro = false }: { showIntro?: boolean }) {
             </Glass>
           ))}
         </div>
+        {showAiPowers ? <div id="ai" className="mt-12"><AiPowersContent locale={locale} /></div> : null}
       </Section>
     </>
   );
