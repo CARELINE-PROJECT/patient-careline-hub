@@ -7,6 +7,7 @@ import { Section, SectionHeading } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
 import { PartnerForm } from "@/components/forms/PartnerForm";
 import { PartnerRegistration } from "@/components/site/PartnerRegistration";
+import { AiPowersSection } from "@/components/site/AiPowersSection";
 import { SecurityContent } from "@/components/site/SecurityContent";
 import { administrativeServicesCopy } from "@/i18n/administrativeServices";
 
@@ -78,6 +79,8 @@ function Services() {
           })}
         </div>
       </Section>
+
+      <AiPowersSection locale={locale} />
 
       <Section tone="deep">
         <SectionHeading title={c.independenceTitle} invert />
