@@ -9,11 +9,10 @@ function safeLocale(locale: string): LocaleCode {
 import { siteConfig } from "@/config/site";
 import { ogImageFor } from "@/config/ogImages";
 import { humanitarianCopy } from "./humanitarian";
-import { transparencyCopy } from "./transparency";
 import { startupCopy, startupPath } from "./startups";
 import { startupLogos, visibleStartups } from "@/config/startups";
 
-export type HeadKey = keyof typeof en.head | "humanitarian" | "press" | "subprocessors" | "startups";
+export type HeadKey = keyof typeof en.head | "humanitarian" | "startups";
 
 export const headKeyByPath: Record<string, HeadKey> = {
   "/": "home",
@@ -33,8 +32,6 @@ export const headKeyByPath: Record<string, HeadKey> = {
   "/security": "security",
   "/services": "services",
   "/humanitaire": "humanitarian",
-  "/press": "press",
-  "/legal/subprocessors": "subprocessors",
   "/start-up": "startups",
   "/startups": "startups",
 };
@@ -43,12 +40,6 @@ export function staticRouteMeta(key: HeadKey, locale: string = "en") {
   if (key === "startups") {
     const c = startupCopy(locale).ui;
     return [{ title: c.metaTitle }, { name: "description", content: c.metaDescription }, { property: "og:title", content: c.metaTitle }, { property: "og:description", content: c.metaDescription }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }];
-  }
-  if (key === "press" || key === "subprocessors") {
-    const copy = transparencyCopy(locale);
-    const title = `${key === "press" ? copy.press : copy.providers} | Careline`;
-    const description = key === "press" ? copy.pressDescription : copy.providersDescription;
-    return [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }];
   }
   if (key === "humanitarian") {
     const copy = humanitarianCopy(locale);

@@ -36,8 +36,8 @@ export function StartupsPage({ filters, descriptions }: { filters: StartupFilter
       <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">{c.intro}</p>
     </Section>
     <Section className="pb-8 pt-2 md:pb-10 md:pt-3">
-      <div className="grid gap-4 border-b border-border pb-6 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="grid gap-2 text-sm font-medium text-branddeep">{c.search}<span className="relative"><Search className="absolute start-3 top-3 size-4 text-muted-foreground" aria-hidden="true" /><Input type="search" value={filters.q ?? ""} onChange={e => update({ q: e.target.value })} className="h-10 ps-9" placeholder={c.search} /></span></label>
+      <div data-testid="startup-sticky-filters" className="sticky top-16 z-30 -mx-5 grid grid-cols-3 gap-2 border-b border-border bg-background/95 px-5 py-3 shadow-sm backdrop-blur-xl sm:-mx-8 sm:grid-cols-2 sm:gap-4 sm:px-8 lg:grid-cols-4">
+        <label className="col-span-3 grid gap-2 text-sm font-medium text-branddeep sm:col-span-2 lg:col-span-1"><span className="truncate">{c.search}</span><span className="relative"><Search className="absolute start-3 top-3 size-4 text-muted-foreground" aria-hidden="true" /><Input type="search" value={filters.q ?? ""} onChange={e => update({ q: e.target.value })} className="h-10 ps-9" placeholder={c.search} /></span></label>
         {([{ key: "continent", title: c.continent, options: startupTaxonomy.continents.map(d => ({ value: d.key, text: `${label("continents", d.key)} (${byContinent[d.key] ?? 0})` })) }, { key: "pays", title: c.country, options: countries.map(code => ({ value: code, text: `${startupCountry(code, locale)} (${byCountry[code] ?? 0})`, flag: code })) }, { key: "domaine", title: c.domain, options: startupTaxonomy.domains.map(d => ({ value: d.key, text: `${label("domains", d.key)} (${byDomain[d.key] ?? 0})` })) }] as const).map(f => <SearchableFilter key={f.key} label={f.title} allText={c.all} value={filters[f.key] ?? ""} options={f.options} onChange={v => update({ [f.key]: v })} searchText={locale === "fr" ? "Rechercher…" : "Search…"} />)}
       </div>
       <div className="my-5 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-muted-foreground" aria-live="polite">{count} {c.results}</p>{Object.values(filters).some(Boolean) && <Button variant="ghost" size="sm" onClick={() => update({ q: "", pays: "", continent: "", domaine: "" })}><X />{c.reset}</Button>}</div>
@@ -53,7 +53,7 @@ export function StartupsPage({ filters, descriptions }: { filters: StartupFilter
           {s.website ? <Button asChild variant="link" className="mt-3 h-auto max-w-full whitespace-normal px-0 text-start"><a href={s.website} target="_blank" rel="noopener noreferrer nofollow">{c.official}<ArrowUpRight aria-hidden="true" /></a></Button> : null}
         </article>)}
       </div>
-      <div className="mt-9 border-t border-border pt-6"><p className="max-w-4xl text-xs leading-relaxed text-muted-foreground">{c.legal} <a href="mailto:contact@careline.doctor" className="break-all text-brand underline">contact@careline.doctor</a>.</p><Button asChild variant="outline" className="mt-5 h-auto min-h-10 whitespace-normal"><a href="mailto:contact@careline.doctor?subject=Proposition%20de%20start-up"><Mail />{c.propose}</a></Button></div>
+      <div className="mt-9 border-t border-border pt-6"><p className="max-w-4xl text-xs leading-relaxed text-muted-foreground">{c.legal}</p><Button asChild variant="outline" className="mt-5 h-auto min-h-10 whitespace-normal"><LocalizedLink to="/contact"><Mail />{c.propose}</LocalizedLink></Button></div>
     </Section>
     <Section tone="muted"><h2 className="font-display text-2xl text-branddeep">{c.appointment}</h2><Button asChild className="mt-5 h-auto min-h-10 whitespace-normal"><LocalizedLink to="/request">{c.request}</LocalizedLink></Button></Section>
   </article>;

@@ -7,22 +7,23 @@ import { useFormTracking } from "@/lib/analytics";
 import { Glass, DemoNote } from "@/components/site/primitives";
 import { ConsentField, SubmitBar, SubmitButton, TextAreaField, TextField } from "./fields";
 import { SuccessPanel } from "./SuccessPanel";
+import { useFormAutofill } from "./useFormAutofill";
+import { rememberFormField } from "@/lib/formPrefill";
 
 const initial = {
   firstName: "",
   lastName: "",
   email: "",
   phone: "",
-  company: "",
-  subject: "",
   message: "",
   consent: false,
 };
 
-export function ContactForm({ initialSubject }: { initialSubject?: string | undefined } = {}) {
+export function ContactForm() {
   const { onFocusCapture, trackSubmit } = useFormTracking("contact");
-  const { t } = useI18n();
-  const [values, setValues] = useState({ ...initial, subject: initialSubject ?? "" });
+  const { t, locale } = useI18n();
+  const [values, setValues] = useState({ ...initial });
+  useFormAutofill(setValues, locale);
   type FieldKey = keyof typeof initial;
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [loading, setLoading] = useState(false);
@@ -33,13 +34,14 @@ export function ContactForm({ initialSubject }: { initialSubject?: string | unde
     lastName: z.string().trim().min(1, t("form.errors.required")).max(80, t("form.errors.tooLong")),
     email: z.string().trim().min(1, t("form.errors.required")).email(t("form.errors.email")).max(255),
     phone: z.string().trim().max(30, t("form.errors.tooLong")),
-    company: z.string().trim().max(120, t("form.errors.tooLong")),
-    subject: z.string().trim().min(1, t("form.errors.required")).max(160, t("form.errors.tooLong")),
     message: z.string().trim().min(1, t("form.errors.required")).max(1000, t("form.errors.tooLong")),
     consent: z.literal(true, { errorMap: () => ({ message: t("form.errors.consent") }) }),
   });
 
-  const set = (key: FieldKey) => (v: string) => setValues((prev) => ({ ...prev, [key]: v }));
+  const set = (key: FieldKey) => (v: string) => {
+    rememberFormField(key, v);
+    setValues((prev) => ({ ...prev, [key]: v }));
+  };
   const setBool = (key: FieldKey) => (v: boolean) => setValues((prev) => ({ ...prev, [key]: v }));
 
   async function onSubmit(e: React.FormEvent) {
@@ -86,8 +88,6 @@ export function ContactForm({ initialSubject }: { initialSubject?: string | unde
           <TextField id="lastName" label={t("form.lastName")} required autoComplete="family-name" value={values.lastName} onChange={set("lastName")} error={errors.lastName} />
           <TextField id="email" type="email" label={t("form.email")} required autoComplete="email" value={values.email} onChange={set("email")} error={errors.email} />
           <TextField id="phone" type="tel" label={t("form.phone")} hint={t("form.optional")} autoComplete="tel" value={values.phone} onChange={set("phone")} error={errors.phone} />
-          <TextField id="company" label={t("form.company")} hint={t("form.optional")} value={values.company} onChange={set("company")} error={errors.company} className="sm:col-span-2" />
-          <TextField id="subject" label={t("form.subject")} required value={values.subject} onChange={set("subject")} error={errors.subject} className="sm:col-span-2" />
         </div>
 
         <TextAreaField id="message" label={t("form.message")} required value={values.message} onChange={set("message")} error={errors.message} />

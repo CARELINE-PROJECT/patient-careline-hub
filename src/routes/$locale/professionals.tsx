@@ -12,6 +12,7 @@ import { staticRouteHead } from "@/i18n/head";
 import { FeatureCard, PageHero, Photo, Reveal, Section } from "@/components/site/primitives";
 import { PartnerForm } from "@/components/forms/PartnerForm";
 import { PartnerRegistration } from "@/components/site/PartnerRegistration";
+import { Communication360 } from "@/components/site/Communication360";
 
 export const Route = createFileRoute("/$locale/professionals")({
   staticData: { sitemap: true },
@@ -62,6 +63,7 @@ function Professionals() {
           ))}
         </div>
       </Section>
+      <Communication360 />
     </>
   );
 }

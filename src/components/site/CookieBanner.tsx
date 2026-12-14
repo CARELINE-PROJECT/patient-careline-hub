@@ -81,7 +81,7 @@ export function CookieBanner() {
       aria-label={t("cookies.title")}
       className="fixed inset-x-0 bottom-0 z-[60] px-4 pb-4 sm:px-6"
     >
-      <div className="mx-auto w-full max-w-3xl rounded-3xl border border-border bg-card/95 p-5 shadow-[0_30px_70px_-30px_rgba(16,49,56,0.5)] backdrop-blur-xl sm:p-6">
+      <div className="mx-auto max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl border border-border bg-card/95 p-5 shadow-[0_30px_70px_-30px_rgba(16,49,56,0.5)] backdrop-blur-xl sm:p-6">
         <div className="flex items-start gap-3">
           <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-2xl bg-secondary text-brand">
             <ShieldCheck className="size-5" aria-hidden="true" />

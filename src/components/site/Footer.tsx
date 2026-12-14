@@ -2,7 +2,6 @@ import { LocalizedLink } from "@/components/site/LocalizedLink";
 import { Mail } from "lucide-react";
 import logoAsset from "@/assets/careline-logo-final.webp.asset.json";
 import { publicAssetUrl } from "@/lib/assets";
-import { transparencyCopy } from "@/i18n/transparency";
 import { useI18n } from "@/i18n";
 import { siteConfig } from "@/config/site";
 import { openConsentSettings } from "@/lib/consent";
@@ -15,7 +14,6 @@ export function Footer() {
   const { t, locale } = useI18n();
   const year = new Date().getFullYear();
   const copy = footerGlobalCopy[locale] ?? footerGlobalCopy.en;
-  const transparency = transparencyCopy(locale);
 
   const columns = [
     {
@@ -26,7 +24,6 @@ export function Footer() {
         { to: startupPath(locale), label: startupCopy(locale).ui.nav },
         { to: "/careers", label: t("footer.careers") },
         { to: "/contact", label: t("footer.contact") },
-        { to: "/press", label: transparency.press },
       ],
     },
     {
@@ -54,7 +51,6 @@ export function Footer() {
         { to: "/legal/cookies", label: t("footer.cookies") },
         { to: "/legal/terms", label: t("footer.terms") },
         { to: "/legal/notice", label: t("footer.notice") },
-        { to: "/legal/subprocessors", label: transparency.providers },
       ],
     },
   ] as const;
@@ -92,10 +88,10 @@ export function Footer() {
               {t("footer.about")}
             </p>
             <div className="mt-5 space-y-2 text-sm text-primary-foreground/80">
-              <a className="flex items-center gap-2 hover:underline" href={`mailto:${siteConfig.email}`}>
-                <Mail className="size-4" aria-hidden="true" />
-                {siteConfig.email}
-              </a>
+              <LocalizedLink to="/contact" className="flex items-center gap-2 hover:underline">
+                <Mail className="size-4 shrink-0" aria-hidden="true" />
+                {t("footer.contactUs")}
+              </LocalizedLink>
             </div>
           </div>
 

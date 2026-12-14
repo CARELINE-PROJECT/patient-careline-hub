@@ -4,6 +4,7 @@ import { staticRouteHead } from "@/i18n/head";
 import { PageHero, Section } from "@/components/site/primitives";
 import { HeroActions } from "@/components/site/HeroActions";
 import { CTASection } from "@/components/site/CTASection";
+import { ContactAwareText } from "@/components/site/ContactAwareText";
 import {
   Accordion,
   AccordionContent,
@@ -33,7 +34,7 @@ function Faq() {
                   {t(`faq.q${n}`)}
                 </AccordionTrigger>
                 <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                  {t(`faq.a${n}`)}
+                  <ContactAwareText text={t(`faq.a${n}`)} />
                 </AccordionContent>
               </AccordionItem>
             ))}

@@ -30,9 +30,11 @@ function Specialties() {
     </section>
     <section className="px-5 py-7 sm:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="relative max-w-xl">
-          <Search className="pointer-events-none absolute start-3 top-3 size-4 text-muted-foreground" aria-hidden="true" />
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={specialtyUi[locale].placeholder} aria-label={specialtyUi[locale].placeholder} className="h-10 ps-10" />
+        <div data-testid="specialty-sticky-search" className="sticky top-16 z-30 -mx-5 bg-background/95 px-5 py-3 shadow-sm backdrop-blur-xl sm:-mx-8 sm:px-8">
+          <div className="relative max-w-xl">
+            <Search className="pointer-events-none absolute start-3 top-3 size-4 text-muted-foreground" aria-hidden="true" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={specialtyUi[locale].placeholder} aria-label={specialtyUi[locale].placeholder} className="h-10 ps-10" />
+          </div>
         </div>
         <p role="status" className="mt-3 text-sm text-muted-foreground">{specialtyUi[locale].results.replace("{count}", String(total))}</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

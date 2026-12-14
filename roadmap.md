@@ -128,3 +128,12 @@
 - [x] Présenter SOC 2 Type I/II et les normes ISO comme exigences et objectifs, sans certification revendiquée, dans les 19 langues.
 - [x] Start-up page: remove the 835 / 57 / 16 statistics block and the number from the title so the search bars sit higher; title harmonized in all 19 languages.
 - [x] Specialties page: remove the highlighted "Laser des yeux Ophtalmologiste" banner from the first line and keep it as the first card of the directory grid below.
+
+## Audit mobile complet
+- [x] Contrôler les 1 820 URLs du sitemap à 320 px, les interactions mobiles et corriger tout débordement ou contenu tronqué.
+- [x] Start-up : garder les barres de recherche et filtres visibles pendant le défilement des entreprises.
+- [x] Spécialités : garder la recherche de spécialité visible pendant le défilement des cartes.
+- [x] Professionnels : ajouter un bloc Communication 360 et les services associés, traduits dans les 19 langues.
+- [x] Formulaires : détecter pays/ville, mémoriser les coordonnées non sensibles avec consentement, reprendre la spécialité de la page précédente et sélectionner « en cabinet » par défaut.
+- [x] Contact : ne plus afficher contact@careline.doctor, lier vers le formulaire, supprimer Société et Sujet.
+- [x] Supprimer les pages et liens Presse et Registre des prestataires techniques.

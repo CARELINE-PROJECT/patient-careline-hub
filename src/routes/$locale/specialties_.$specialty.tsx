@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowRight, CalendarCheck, Check, ExternalLink, Play } from "lucide-react";
 import { useI18n } from "@/i18n";
@@ -10,6 +10,7 @@ import hebrewMedical from "@/content/hebrewMedical.json";
 import { hebrewSpecialtySections as hs } from "@/i18n/hebrewSpecialtyCopy";
 import { specialtyImage, directorySpecialties } from "@/config/specialtyDirectory";
 import { specialtyDetailCopy, specialtyDetailHead, specialtyFromSlug, specialtyGuides, specialtyPath, specialtyPhoto } from "@/content/specialtyDetail";
+import { rememberPreviousSpecialty } from "@/lib/formPrefill";
 
 export const Route = createFileRoute("/$locale/specialties_/$specialty")({
   staticData: { sitemap: true },
@@ -27,6 +28,7 @@ function SpecialtyPage() {
   const c = specialtyDetailCopy(locale);
   const g = specialtyGuides[id];
   const hg = hebrewMedical.specialties[id];
+  useEffect(() => { rememberPreviousSpecialty(id); }, [id]);
   const name = specialtyLabels[locale][id];
   const related = directorySpecialties.filter((x) => x !== id && specialtyImage(x) === specialtyImage(id)).slice(0, 4);
   const list = (items: string[]) => <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground">{items.map((i) => <li key={i} className="flex gap-2.5"><Check className="mt-1 size-3.5 shrink-0 text-brand" aria-hidden="true" />{i}</li>)}</ul>;
@@ -39,7 +41,7 @@ function SpecialtyPage() {
           <h1 className="mt-2 font-display text-3xl leading-tight text-branddeep sm:text-4xl">{name}</h1>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">{locale === "he" ? hg.intro : locale === "fr" ? g.fr : g.en}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild size="lg"><LocalizedLink to="/request"><CalendarCheck aria-hidden="true" />{c.cta}</LocalizedLink></Button>
+            <Button asChild size="lg"><LocalizedLink to="/request" search={{ specialty: id } as never}><CalendarCheck aria-hidden="true" />{c.cta}</LocalizedLink></Button>
             <Button asChild size="lg" variant="outline"><LocalizedLink to="/specialties">{c.all}</LocalizedLink></Button>
           </div>
         </div>
@@ -100,7 +102,7 @@ function SpecialtyPage() {
         <ul className="mt-4 flex flex-wrap gap-2">{related.map((r) => <li key={r}><LocalizedLink to={specialtyPath(r)} className="inline-block rounded-full border border-border bg-secondary/60 px-4 py-2 text-sm text-brand hover:bg-secondary">{specialtyLabels[locale][r]}</LocalizedLink></li>)}</ul></div>}
       <div className="mx-auto mt-10 flex max-w-6xl flex-col items-start gap-4 rounded-lg bg-branddeep p-7 text-primary-foreground sm:flex-row sm:items-center sm:justify-between">
         <div><h2 className="font-display text-2xl">{c.ctaTitle}</h2><p className="mt-1 text-sm text-primary-foreground/85">{c.ctaText}</p></div>
-        <Button asChild size="lg" className="bg-aqua text-branddeep hover:bg-aqua/90"><LocalizedLink to="/request">{c.cta}<ArrowRight aria-hidden="true" /></LocalizedLink></Button>
+        <Button asChild size="lg" className="bg-aqua text-branddeep hover:bg-aqua/90"><LocalizedLink to="/request" search={{ specialty: id } as never}>{c.cta}<ArrowRight aria-hidden="true" /></LocalizedLink></Button>
       </div>
     </section>
   </>;

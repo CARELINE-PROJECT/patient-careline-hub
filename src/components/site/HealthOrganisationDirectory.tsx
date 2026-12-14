@@ -84,7 +84,7 @@ export function HealthOrganisationDirectory({ filters }: { filters: Organisation
         {o.site_web && <a href={o.site_web} target="_blank" rel="noopener noreferrer nofollow" className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand">{c.ui.visit}<ArrowUpRight className="size-3.5" aria-hidden="true" /><span className="sr-only">: {o.nom}</span></a>}
       </li>)}</ul>}
       {shown < results.length && <div className="mt-6 text-center"><Button variant="outline" onClick={() => setShown(s => s + PAGE)}>{c.ui.more}</Button></div>}
-      <div className="mt-8 border-t border-border pt-6"><Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal"><LocalizedLink to="/contact" search={{ subject: c.ui.proposeSubject } as never}><Mail aria-hidden="true" />{c.ui.propose}</LocalizedLink></Button></div>
+      <div className="mt-8 border-t border-border pt-6"><Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal"><LocalizedLink to="/contact"><Mail aria-hidden="true" />{c.ui.propose}</LocalizedLink></Button></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: c.ui.title, numberOfItems: results.length, itemListElement: results.slice(0, shown).map((o, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "NGO", name: o.nom, ...(o.site_web ? { url: o.site_web } : {}) } })) }).replace(/</g, "\\u003c") }} />
     </div>
   </section>;

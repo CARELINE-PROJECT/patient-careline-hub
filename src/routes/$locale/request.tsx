@@ -3,15 +3,19 @@ import { useI18n } from "@/i18n";
 import { staticRouteHead } from "@/i18n/head";
 import { Glass } from "@/components/site/primitives";
 import { AppointmentForm } from "@/components/forms/AppointmentForm";
+import { isSpecialtyId } from "@/lib/formPrefill";
+import type { SpecialtyId } from "@/config/specialties";
 
 export const Route = createFileRoute("/$locale/request")({
   staticData: { sitemap: true },
+  validateSearch: (raw: Record<string, unknown>): { specialty?: SpecialtyId } => isSpecialtyId(raw["specialty"]) ? { specialty: raw["specialty"] } : {},
   head: ({ params }) => staticRouteHead("request", "/request", params.locale),
   component: RequestPage,
 });
 
 function RequestPage() {
   const { t } = useI18n();
+  const { specialty } = Route.useSearch();
 
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-6 sm:px-8 md:pb-16">
@@ -25,7 +29,7 @@ function RequestPage() {
         {t("request.lead")}
       </p>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start">
-        <AppointmentForm />
+        <AppointmentForm initialSpecialty={specialty} />
         <Glass className="p-7">
           <h2 className="font-display text-lg tracking-tight text-branddeep">{t("how.eyebrow")}</h2>
           <ol className="mt-4 space-y-4">

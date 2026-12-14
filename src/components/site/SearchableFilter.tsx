@@ -9,8 +9,8 @@ export type FilterOption = { value: string; text: string; flag?: string };
 export function SearchableFilter({ label, value, allText, options, onChange, searchText = "Rechercher…", emptyText = "—" }: { label: string; value: string; allText: string; options: readonly FilterOption[]; onChange: (v: string) => void; searchText?: string; emptyText?: string }) {
   const [open, setOpen] = useState(false);
   const current = options.find(o => o.value === value);
-  return <div className="grid gap-2 text-sm font-medium text-branddeep">
-    <span>{label}</span>
+  return <div className="grid min-w-0 gap-2 text-xs font-medium text-branddeep sm:text-sm">
+    <span className="truncate" title={label}>{label}</span>
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button type="button" role="combobox" aria-expanded={open} aria-label={label} className="flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-sm font-normal text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">

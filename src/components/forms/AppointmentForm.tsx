@@ -1,5 +1,5 @@
 import { Honeypot } from "./Honeypot";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { AlertTriangle } from "lucide-react";
 import { useI18n } from "@/i18n";
@@ -17,27 +17,16 @@ import {
 import { SuccessPanel } from "./SuccessPanel";
 import { CountryField } from "./CountryField";
 import { SpecialtyField } from "./SpecialtyField";
+import { useFormAutofill } from "./useFormAutofill";
+import { appointmentInitialValues, consumePreviousSpecialty, rememberFormField } from "@/lib/formPrefill";
+import { specialtyLabels } from "@/i18n/specialties";
+import type { SpecialtyId } from "@/config/specialties";
 
-const initial = {
-  firstName: "",
-  lastName: "",
-  email: "",
-  phone: "",
-  city: "",
-  country: "",
-  practitionerType: "",
-  reason: "",
-  period: "",
-  preference: "",
-  additional: "",
-  consent: false,
-};
-
-export function AppointmentForm() {
+export function AppointmentForm({ initialSpecialty }: { initialSpecialty?: SpecialtyId | undefined } = {}) {
   const { onFocusCapture, trackSubmit } = useFormTracking("appointment_request");
-  const { t } = useI18n();
-  const [values, setValues] = useState(initial);
-  type FieldKey = keyof typeof initial;
+  const { t, locale } = useI18n();
+  const [values, setValues] = useState({ ...appointmentInitialValues });
+  type FieldKey = keyof typeof appointmentInitialValues;
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
@@ -61,7 +50,18 @@ export function AppointmentForm() {
     consent: z.literal(true, { errorMap: () => ({ message: t("form.errors.consent") }) }),
   });
 
-  const set = (key: FieldKey) => (v: string) => setValues((prev) => ({ ...prev, [key]: v }));
+  useFormAutofill(setValues, locale);
+  useEffect(() => {
+    const previous = consumePreviousSpecialty();
+    const id = initialSpecialty ?? previous;
+    if (!id) return;
+    setValues((current) => current.practitionerType ? current : { ...current, practitionerType: specialtyLabels[locale][id] });
+  }, [initialSpecialty, locale]);
+
+  const set = (key: FieldKey) => (v: string) => {
+    rememberFormField(key, v);
+    setValues((prev) => ({ ...prev, [key]: v }));
+  };
   const setBool = (key: FieldKey) => (v: boolean) => setValues((prev) => ({ ...prev, [key]: v }));
 
   const preferenceOptions = ["clinic", "remote", "any"].map((k) => ({
@@ -106,7 +106,7 @@ export function AppointmentForm() {
         keepNote={t("form.success.keep")}
         againLabel={t("form.success.again")}
         onAgain={() => {
-          setValues(initial);
+          setValues({ ...appointmentInitialValues });
           setReference(null);
         }}
       />

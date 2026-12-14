@@ -3,6 +3,7 @@ import { PageHero, Section } from "./primitives";
 import type { LegalSection } from "@/content/legal";
 import { lastUpdated } from "@/content/legal";
 import { PublicationContact } from "./CompanyDetails";
+import { ContactAwareText } from "./ContactAwareText";
 import { siteConfig } from "@/config/site";
 
 export function LegalPage({
@@ -29,7 +30,7 @@ export function LegalPage({
               </h2>
               {section.id === "notice" && section.section === "contact" ? <PublicationContact /> : Array.from({ length: section.bodyCount }, (_, i) => (
                 <p key={i} className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {t(`legalContent.${section.id}.${section.section}.body.${i}`)}
+                  <ContactAwareText text={t(`legalContent.${section.id}.${section.section}.body.${i}`)} />
                 </p>
               ))}
             </article>

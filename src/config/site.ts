@@ -7,8 +7,6 @@ export const siteConfig = {
   legalName: "Careline",
   /** Canonical public origin. Becomes live once the careline.doctor DNS connection completes. */
   url: "https://www.careline.doctor",
-  email: "contact@careline.doctor",
-  partnersEmail: "contact@careline.doctor",
   company: {
     legalForm: "société à responsabilité limitée (SARL) de droit malgache",
     address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",

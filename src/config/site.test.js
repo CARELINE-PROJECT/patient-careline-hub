@@ -17,6 +17,9 @@ describe("Official company details", () => {
   test("uses the supplied publication director", () => {
     expect(siteConfig.company.director).toBe("Monsieur Ayrton AHARKIOLKIS");
   });
+  test("does not expose the former public contact email", () => {
+    expect(JSON.stringify(siteConfig)).not.toContain("contact@careline.doctor");
+  });
   test("publishes no phone numbers", () => {
     const serialized = JSON.stringify(siteConfig);
     expect(siteConfig.phones).toBeUndefined();

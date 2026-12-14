@@ -21,6 +21,7 @@ import { CookieBanner } from "@/components/site/CookieBanner";
 import { DocumentMetadata } from "@/components/site/DocumentMetadata";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
+import { clearPreviousSpecialty } from "@/lib/formPrefill";
 
 function NotFoundComponent() {
   const { t } = useI18n();
@@ -159,6 +160,8 @@ function RootComponent() {
 
   useEffect(() => {
     trackEvent("page_view", { page_path: pathname });
+    const path = stripLocalePrefix(pathname);
+    if (!path.startsWith("/specialties/") && path !== "/request") clearPreviousSpecialty();
   }, [pathname]);
 
   return (
