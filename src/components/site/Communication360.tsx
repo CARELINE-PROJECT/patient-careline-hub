@@ -25,7 +25,7 @@ export function Communication360() {
         <h1 className="mt-4 font-display text-4xl leading-[1.06] tracking-tight text-branddeep sm:text-5xl">{c.title}</h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{c.lead}</p>
       </div>
-      <div className="mt-8 grid items-center gap-5 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <div className="mt-8 grid items-start gap-5 sm:grid-cols-2">
         <Reveal>
           <div
             data-testid="communication-360-visual"
@@ -74,18 +74,11 @@ export function Communication360() {
             </div>
           </div>
         </Reveal>
-        <div className="grid gap-4">
-          <Reveal delay={100}>
-            <div className="group overflow-hidden rounded-2xl border border-border/70 shadow-sm">
-              <ResponsivePhoto id="coordinatrice-careline-rendez-vous-ophtalmologiste" priority sizes="(min-width: 1024px) 30vw, (min-width: 640px) 55vw, 100vw" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-            </div>
-          </Reveal>
-          <Reveal delay={180}>
-            <div className="group overflow-hidden rounded-2xl border border-border/70 shadow-sm">
-              <ResponsivePhoto id="patient-demande-rendez-vous-telephone" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 55vw, 100vw" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-            </div>
-          </Reveal>
-        </div>
+        <Reveal delay={100} className="h-full">
+          <div data-testid="communication-360-photo" className="group relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-[2rem] border border-border/70 shadow-sm">
+            <ResponsivePhoto id="coordinatrice-careline-rendez-vous-ophtalmologiste" priority sizes="(min-width: 640px) 24rem, 100vw" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+          </div>
+        </Reveal>
       </div>
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         {c.items.map(([title, description], index) => {

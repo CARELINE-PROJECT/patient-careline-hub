@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { staticRouteHead } from "@/i18n/head";
-import { FeatureCard, Photo, Reveal, Section } from "@/components/site/primitives";
+import { FeatureCard, Reveal, Section } from "@/components/site/primitives";
 import { PartnerForm } from "@/components/forms/PartnerForm";
 import { Communication360 } from "@/components/site/Communication360";
 
@@ -52,11 +52,6 @@ function Professionals() {
           <div className="mt-3">
             <PartnerForm />
           </div>
-          <Photo
-            photo="coordinatrice-careline-suivi-patient"
-            className="mt-5"
-            imgClassName="aspect-[4/3] w-full object-cover object-top"
-          />
         </aside>
       </div>
     </Section>
