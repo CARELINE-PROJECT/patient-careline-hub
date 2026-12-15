@@ -18,10 +18,8 @@ export const it: PartialDictionary = {
   },
   site: {
     tagline: "Gli appuntamenti medici, resi semplici.",
-    address: "da confermare",
+    address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
     supportHours: "24 ore su 24, 7 giorni su 7",
-    contactDetailsPlaceholder:
-      "Recapiti provvisori - sostituite email, indirizzo e orari con le vostre informazioni verificate.",
     stats: {
       professionals: "10 Milioni",
       countries: "52",
@@ -221,7 +219,7 @@ export const it: PartialDictionary = {
     badge: "Appuntamenti medici internazionali",
     title: "Gli appuntamenti medici, resi semplici.",
     subtitle:
-      "Careline mette in contatto i pazienti con professionisti sanitari affidabili e aiuta i pazienti a ottenere un accesso fluido agli appuntamenti medici in tutto il mondo.",
+      "Careline fornisce un servizio amministrativo di prenotazione e gestione degli appuntamenti per i professionisti sanitari partner. Il paziente sceglie liberamente il proprio professionista. Careline non fornisce cure né pareri medici.",
     trust1: "Privacy fin dalla progettazione",
     trust2: "Assistenza multilingue",
     trust3: "Rete internazionale di professionisti",
@@ -237,7 +235,7 @@ export const it: PartialDictionary = {
   },
   stats: {
     title: "Careline in sintesi",
-    note: "I numeri presentati sono valori indicativi, aggiornati con l'evolversi della rete.",
+    note: "Dati pubblicati da Careline e aggiornati con l’evoluzione della nostra rete.",
     professionals: "Professionisti sanitari",
     countries: "Paesi coperti",
     specialties: "Specialità mediche",
@@ -582,7 +580,7 @@ export const it: PartialDictionary = {
       who: {
         heading: "1. Chi siamo",
         body: {
-          0: "Careline («noi») facilita l’accesso ai professionisti sanitari e coordina le richieste di appuntamenti medici per pazienti e organizzazioni. Il titolare del trattamento è Careline SARL, SARL, sede legale: da confermare.",
+          0: "Careline («noi») facilita l’accesso ai professionisti sanitari e coordina le richieste di appuntamenti medici per pazienti e organizzazioni. Il titolare del trattamento è Careline SARL, SARL, sede legale: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar.",
         },
       },
       data: {
@@ -715,7 +713,7 @@ export const it: PartialDictionary = {
       publisher: {
         heading: "Editore",
         body: {
-          0: "Careline SARL - SARL - sede legale: da confermare",
+          0: "Careline SARL - SARL - sede legale: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
         },
       },
       contact: {

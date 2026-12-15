@@ -22,12 +22,12 @@ export const ko: PartialDictionary = {
     badge: "국제 의료 예약",
     title: "의료 예약, 더 간단하게.",
     subtitle:
-      "Careline은 환자와 신뢰할 수 있는 의료진을 연결하고, 전 세계 어디서나 원활한 진료 예약을 돕습니다.",
+      "Careline은 제휴 의료 전문가를 위해 예약 접수 및 관리 행정 서비스를 제공합니다. 환자는 의료진을 자유롭게 선택할 수 있습니다. Careline은 진료나 의학적 조언을 제공하지 않습니다.",
     trust1: "철저한 기밀 보장",
     trust2: "다국어 지원",
     trust3: "글로벌 의료진 네트워크",
   },
-  stats: { title: "한눈에 보는 Careline" },
+  stats: { title: "한눈에 보는 Careline", note: "Careline이 공개하며 네트워크의 발전에 따라 업데이트되는 수치입니다." },
   cta: {
     title: "안심하고 예약하실 준비가 되셨나요?",
     lead: "신뢰, 기밀, 인간적인 서비스 — 세계 어디에서나.",

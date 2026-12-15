@@ -18,10 +18,8 @@ export const ar: PartialDictionary = {
   },
   site: {
     tagline: "حجز المواعيد الطبية، ببساطة.",
-    address: "قيد التأكيد",
+    address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
     supportHours: "على مدار 24 ساعة طوال أيام الأسبوع",
-    contactDetailsPlaceholder:
-      "بيانات اتصال مؤقتة - استبدلوا البريد الإلكتروني والعنوان وساعات العمل بمعلوماتكم الموثّقة.",
     stats: {
       professionals: "+10 ملايين",
       countries: "52",
@@ -210,7 +208,7 @@ export const ar: PartialDictionary = {
     badge: "مواعيد طبية دولية",
     title: "حجز المواعيد الطبية، ببساطة.",
     subtitle:
-      "تربط Careline المرضى بمهنيين صحيين موثوقين، وتساعد المرضى على الحصول على وصول سلس إلى المواعيد الطبية في جميع أنحاء العالم.",
+      "توفّر Careline خدمة إدارية لحجز المواعيد وإدارتها لمهنيي الصحة الشركاء. يختار المريض طبيبه بحرية. لا تقدّم Careline رعاية طبية ولا مشورة طبية.",
     trust1: "خصوصية مدمجة منذ التصميم",
     trust2: "مرافقة متعددة اللغات",
     trust3: "شبكة دولية من الممارسين",
@@ -226,7 +224,7 @@ export const ar: PartialDictionary = {
   },
   stats: {
     title: "Careline في لمحة",
-    note: "الأرقام المعروضة قيم تقريبية، وتُحدَّث مع تطوّر الشبكة.",
+    note: "أرقام تنشرها Careline وتُحدَّث مع تطور شبكتنا.",
     professionals: "مهنيون صحيون",
     countries: "بلدان مغطّاة",
     specialties: "تخصصات طبية",
@@ -562,7 +560,7 @@ export const ar: PartialDictionary = {
       who: {
         heading: "1. من نحن",
         body: {
-          0: "تسهّل Careline («نحن») الوصول إلى المهنيين الصحيين وتنسّق طلبات المواعيد الطبية للمرضى والمؤسسات. المسؤول عن المعالجة هو Careline SARL، شركة ذات مسؤولية محدودة، المقر الاجتماعي: قيد التأكيد.",
+          0: "تسهّل Careline («نحن») الوصول إلى المهنيين الصحيين وتنسّق طلبات المواعيد الطبية للمرضى والمؤسسات. المسؤول عن المعالجة هو Careline SARL، شركة ذات مسؤولية محدودة، المقر الاجتماعي: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar.",
         },
       },
       data: {
@@ -695,7 +693,7 @@ export const ar: PartialDictionary = {
       publisher: {
         heading: "الناشر",
         body: {
-          0: "Careline SARL - شركة ذات مسؤولية محدودة - المقر الاجتماعي: قيد التأكيد",
+          0: "Careline SARL - شركة ذات مسؤولية محدودة - المقر الاجتماعي: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
         },
       },
       contact: {

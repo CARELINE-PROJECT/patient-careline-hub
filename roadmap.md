@@ -142,3 +142,7 @@
 - [x] Ajuster le décalage des barres de recherche fixes sous l'en-tête (Start-up, Spécialités, Humanitaire) pour que les titres ne soient plus coupés au défilement.
 - [x] Masquer le badge « Edit with Lovable » sur le site publié.
 - [x] Enrichir la page Professionnels avec des visuels et animations à fort impact marketing.
+- [x] Remplacer le texte d’accueil par le positionnement administratif, le libre choix du praticien et l’absence de soin ou d’avis médical, dans les 19 langues.
+- [x] Supprimer les mentions publiques d’informations provisoires, non vérifiées ou de partenariats à confirmer.
+- [x] Ajouter « + » devant « 301 associations » dans le titre du bandeau d’accueil, dans les 19 langues.
+- [x] Professionnels : placer Communication 360 en tête, retirer l’ancienne ouverture et l’offre gratuite, puis conserver le formulaire partenaire à droite avec l’image dessous.

@@ -18,9 +18,8 @@ export const zh: PartialDictionary = {
   },
   site: {
     tagline: "医疗预约，化繁为简。",
-    address: "待确认",
+    address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
     supportHours: "全天候 24 小时，每周 7 天",
-    contactDetailsPlaceholder: "临时联系方式 - 请将电子邮件、地址和营业时间替换为您已验证的信息。",
     stats: {
       professionals: "1000万+",
       countries: "52",
@@ -199,7 +198,7 @@ export const zh: PartialDictionary = {
     badge: "国际医疗预约",
     title: "医疗预约，化繁为简。",
     subtitle:
-      "Careline 将患者与值得信赖的医疗专业人员联系起来，并帮助患者在全球范围内获得顺畅的医疗预约通道。",
+      "Careline 为合作医疗专业人员提供预约安排与管理的行政服务。患者可自由选择医生。Careline 不提供医疗服务或医疗建议。",
     trust1: "隐私源于设计",
     trust2: "多语言陪伴",
     trust3: "国际专业人员网络",
@@ -215,7 +214,7 @@ export const zh: PartialDictionary = {
   },
   stats: {
     title: "Careline 一览",
-    note: "所示数字为指示性数值，随网络发展而更新。",
+    note: "由 Careline 发布并随网络发展更新的数据。",
     professionals: "医疗专业人员",
     countries: "覆盖国家",
     specialties: "医疗专科",
@@ -544,7 +543,7 @@ export const zh: PartialDictionary = {
       who: {
         heading: "1. 我们是谁",
         body: {
-          0: 'Careline（"我们"）便于患者接触医疗专业人员，并为患者和机构协调医疗预约请求。数据控制者为 Careline SARL，SARL，注册地址：待确认。',
+          0: 'Careline（"我们"）便于患者接触医疗专业人员，并为患者和机构协调医疗预约请求。数据控制者为 Careline SARL，SARL，注册地址：Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar。',
         },
       },
       data: {
@@ -677,7 +676,7 @@ export const zh: PartialDictionary = {
       publisher: {
         heading: "发布者",
         body: {
-          0: "Careline SARL - SARL - 注册地址：待确认",
+          0: "Careline SARL - SARL - 注册地址：Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
         },
       },
       contact: {

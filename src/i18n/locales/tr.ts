@@ -22,12 +22,12 @@ export const tr: PartialDictionary = {
     badge: "Uluslararası tıbbi randevular",
     title: "Tıbbi randevular, artık çok kolay.",
     subtitle:
-      "Careline, hastaları güvenilir sağlık profesyonelleriyle buluşturur ve dünya genelinde sorunsuz randevu erişimi sağlar.",
+      "Careline, iş ortağı sağlık profesyonelleri için randevu alma ve randevu yönetimine yönelik idari hizmet sunar. Hasta, hekimini serbestçe seçer. Careline sağlık hizmeti veya tıbbi tavsiye vermez.",
     trust1: "Gizlilik odaklı tasarım",
     trust2: "Çok dilli destek",
     trust3: "Küresel hekim ağı",
   },
-  stats: { title: "Bir bakışta Careline" },
+  stats: { title: "Bir bakışta Careline", note: "Careline tarafından yayınlanan ve ağımız geliştikçe güncellenen rakamlar." },
   cta: {
     title: "Güvenle randevu almaya hazır mısınız?",
     lead: "Güvenilir, gizli ve insancıl — dünyanın neresinde olursanız olun.",

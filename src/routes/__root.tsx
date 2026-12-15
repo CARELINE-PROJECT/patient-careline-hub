@@ -104,9 +104,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Careline" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      // Search Console / Bing ownership verification — replace the placeholders with the real codes.
-      { name: "google-site-verification", content: "{À CONFIRMER}" },
-      { name: "msvalidate.01", content: "{À CONFIRMER}" },
     ],
     scripts: [
       {

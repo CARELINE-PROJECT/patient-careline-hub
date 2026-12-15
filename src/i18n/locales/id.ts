@@ -22,12 +22,12 @@ export const id: PartialDictionary = {
     badge: "Janji temu medis internasional",
     title: "Janji temu medis, jadi mudah.",
     subtitle:
-      "Careline menghubungkan pasien dengan tenaga medis tepercaya dan membantu akses janji temu medis yang lancar di seluruh dunia.",
+      "Careline menyediakan layanan administratif untuk pembuatan dan pengelolaan janji temu bagi tenaga kesehatan mitra. Pasien bebas memilih praktisinya. Careline tidak memberikan perawatan maupun saran medis.",
     trust1: "Rahasia sejak awal",
     trust2: "Dukungan multibahasa",
     trust3: "Jaringan praktisi global",
   },
-  stats: { title: "Sekilas tentang Careline" },
+  stats: { title: "Sekilas tentang Careline", note: "Angka yang dipublikasikan oleh Careline dan diperbarui seiring perkembangan jaringan kami." },
   cta: {
     title: "Siap membuat janji dengan tenang?",
     lead: "Tepercaya, rahasia, dan manusiawi — di mana pun Anda berada.",

@@ -22,12 +22,12 @@ export const pl: PartialDictionary = {
     badge: "Międzynarodowe wizyty medyczne",
     title: "Wizyty medyczne — po prostu.",
     subtitle:
-      "Careline łączy pacjentów z zaufanymi specjalistami i zapewnia sprawny dostęp do wizyt medycznych na całym świecie.",
+      "Careline świadczy administracyjne usługi umawiania i zarządzania wizytami dla partnerskich specjalistów ochrony zdrowia. Pacjent swobodnie wybiera swojego specjalistę. Careline nie świadczy opieki medycznej ani nie udziela porad medycznych.",
     trust1: "Poufność od podstaw",
     trust2: "Wsparcie wielojęzyczne",
     trust3: "Globalna sieć specjalistów",
   },
-  stats: { title: "Careline w liczbach" },
+  stats: { title: "Careline w liczbach", note: "Dane publikowane przez Careline i aktualizowane wraz z rozwojem naszej sieci." },
   cta: {
     title: "Gotowy, by umówić się z pewnością?",
     lead: "Zaufanie, poufność i ludzkie podejście — gdziekolwiek jesteś.",

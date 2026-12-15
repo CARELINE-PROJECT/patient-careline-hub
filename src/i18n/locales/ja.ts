@@ -22,12 +22,12 @@ export const ja: PartialDictionary = {
     badge: "国際医療予約",
     title: "医療予約を、もっとシンプルに。",
     subtitle:
-      "Carelineは患者様と信頼できる医療従事者をつなぎ、世界中でスムーズな医療予約へのアクセスをお手伝いします。",
+      "Carelineは、提携する医療従事者向けに、予約受付と予約管理の事務サービスを提供しています。患者様はご自身の医療従事者を自由に選択できます。Carelineは医療行為や医学的助言を提供しません。",
     trust1: "秘密厳守の設計",
     trust2: "多言語サポート",
     trust3: "世界の医療ネットワーク",
   },
-  stats: { title: "数字で見るCareline" },
+  stats: { title: "数字で見るCareline", note: "Carelineが公開し、ネットワークの発展に合わせて更新される数値。" },
   cta: {
     title: "安心して予約しませんか？",
     lead: "信頼・秘密厳守・人間味 — 世界のどこにいても。",

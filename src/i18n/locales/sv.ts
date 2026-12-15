@@ -22,12 +22,12 @@ export const sv: PartialDictionary = {
     badge: "Internationella läkarbesök",
     title: "Läkarbesök, enkelt och smidigt.",
     subtitle:
-      "Careline kopplar samman patienter med betrodda vårdgivare och ger smidig tillgång till läkarbesök över hela världen.",
+      "Careline erbjuder administrativa tjänster för bokning och hantering av vårdbesök till partneranslutna vårdgivare. Patienten väljer fritt sin vårdgivare. Careline tillhandahåller varken vård eller medicinsk rådgivning.",
     trust1: "Sekretess i grunden",
     trust2: "Flerspråkig support",
     trust3: "Globalt nätverk av vårdgivare",
   },
-  stats: { title: "Careline i korthet" },
+  stats: { title: "Careline i korthet", note: "Siffror publicerade av Careline och uppdaterade i takt med att vårt nätverk utvecklas." },
   cta: {
     title: "Redo att boka med trygghet?",
     lead: "Betrott, konfidentiellt och mänskligt — var du än befinner dig.",

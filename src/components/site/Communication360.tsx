@@ -3,11 +3,12 @@ import { useI18n } from "@/i18n";
 import { communication360Copy } from "@/i18n/communication360";
 import { Button } from "@/components/ui/button";
 import { ResponsivePhoto } from "./ResponsivePhoto";
-import { Reveal, Section, SectionHeading } from "./primitives";
+import { Eyebrow, Reveal } from "./primitives";
 
 const icons = [MapPin, Search, Sparkles, Globe2, Workflow, PhoneCall, CalendarCheck2, MessagesSquare, FileText, Star, Languages, BarChart3];
 const orbitIndexes = [0, 1, 2, 3, 5, 9] as const;
 
+/** Communication 360 content; the Professionals page renders it as its opening section. */
 export function Communication360() {
   const { locale } = useI18n();
   const c = communication360Copy(locale);
@@ -18,15 +19,17 @@ export function Communication360() {
   const r = 35;
 
   return (
-    <Section id="communication-360" className="scroll-mt-24">
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+    <div id="communication-360" className="min-w-0 scroll-mt-24">
+      <div className="anim-rise">
+        <Eyebrow>{c.eyebrow}</Eyebrow>
+        <h1 className="mt-4 font-display text-4xl leading-[1.06] tracking-tight text-branddeep sm:text-5xl">{c.title}</h1>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{c.lead}</p>
+      </div>
+      <div className="mt-8 grid items-center gap-5 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <Reveal>
-          <SectionHeading eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
-        </Reveal>
-        <Reveal delay={120}>
           <div
             data-testid="communication-360-visual"
-            className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-[2rem] border border-border/70 bg-branddeep shadow-[0_36px_80px_-40px_rgba(16,49,56,0.55)]"
+            className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-[2rem] border border-border/70 bg-branddeep shadow-[0_36px_80px_-40px_rgba(16,49,56,0.55)]"
             role="img"
             aria-label={c.title}
           >
@@ -71,29 +74,29 @@ export function Communication360() {
             </div>
           </div>
         </Reveal>
+        <div className="grid gap-4">
+          <Reveal delay={100}>
+            <div className="group overflow-hidden rounded-2xl border border-border/70 shadow-sm">
+              <ResponsivePhoto id="coordinatrice-careline-rendez-vous-ophtalmologiste" priority sizes="(min-width: 1024px) 30vw, (min-width: 640px) 55vw, 100vw" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+            </div>
+          </Reveal>
+          <Reveal delay={180}>
+            <div className="group overflow-hidden rounded-2xl border border-border/70 shadow-sm">
+              <ResponsivePhoto id="patient-demande-rendez-vous-telephone" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 55vw, 100vw" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+            </div>
+          </Reveal>
+        </div>
       </div>
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
-        <Reveal>
-          <div className="group overflow-hidden rounded-2xl border border-border/70 shadow-sm">
-            <ResponsivePhoto id="coordinatrice-careline-rendez-vous-ophtalmologiste" sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-          </div>
-        </Reveal>
-        <Reveal delay={120}>
-          <div className="group overflow-hidden rounded-2xl border border-border/70 shadow-sm">
-            <ResponsivePhoto id="patient-demande-rendez-vous-telephone" sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-          </div>
-        </Reveal>
-      </div>
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {c.items.map(([title, description], index) => {
           const Icon = icons[index] ?? Globe2;
           return (
-            <Reveal key={title} delay={(index % 3) * 70} className="h-full">
+            <Reveal key={title} delay={(index % 2) * 70} className="h-full">
               <article className="group h-full min-w-0 rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-md">
                 <span className="inline-flex size-11 items-center justify-center rounded-xl bg-secondary text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-primary-foreground" aria-hidden="true">
                   <Icon className="size-5 shrink-0" strokeWidth={1.7} />
                 </span>
-                <h3 className="mt-4 font-display text-xl leading-tight text-branddeep">{title}</h3>
+                <h2 className="mt-4 font-display text-xl leading-tight text-branddeep">{title}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
               </article>
             </Reveal>
@@ -105,10 +108,10 @@ export function Communication360() {
           <ShieldCheck className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
           {c.note}
         </p>
-        <Button asChild className="h-auto min-h-11 shrink-0 whitespace-normal">
+        <Button asChild className="h-auto min-h-11 shrink-0 whitespace-normal lg:hidden">
           <a href="#partner">{c.cta}</a>
         </Button>
       </div>
-    </Section>
+    </div>
   );
 }

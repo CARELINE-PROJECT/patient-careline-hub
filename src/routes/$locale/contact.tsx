@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock, Mail } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { staticRouteHead } from "@/i18n/head";
-import { DemoNote, Glass, PageHero, Photo, Reveal, Section } from "@/components/site/primitives";
+import { Glass, PageHero, Photo, Reveal, Section } from "@/components/site/primitives";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { GlobalPresence } from "@/components/site/GlobalPresence";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
@@ -43,7 +43,6 @@ function Contact() {
             <Reveal className="mt-6">
               <Photo photo="coordinatrice-careline-suivi-patient" />
             </Reveal>
-            {/* <DemoNote>{t("site.contactDetailsPlaceholder")}</DemoNote> */}
           </Glass>
         </div>
       </Section>

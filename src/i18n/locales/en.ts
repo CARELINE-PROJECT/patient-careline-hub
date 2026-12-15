@@ -16,10 +16,8 @@ export const en = {
   },
   site: {
     tagline: "Healthcare appointments, made simple.",
-    address: "to be confirmed",
+    address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
     supportHours: "24/7, every day",
-    contactDetailsPlaceholder:
-      "Placeholder contact details - replace the email, address and hours with your verified information.",
     stats: {
       professionals: "10 Million",
       countries: "52",
@@ -226,7 +224,7 @@ export const en = {
     badge: "International medical appointments",
     title: "Healthcare appointments, made simple.",
     subtitle:
-      "Careline connects patients with trusted healthcare professionals and helps patients get seamless access to medical appointments worldwide.",
+      "Careline provides administrative appointment booking and management services for partner healthcare professionals. Patients freely choose their practitioner. Careline provides neither care nor medical advice.",
     trust1: "Confidential by design",
     trust2: "Multilingual support",
     trust3: "Global practitioner network",
@@ -242,7 +240,7 @@ export const en = {
   },
   stats: {
     title: "Careline at a glance",
-    note: "Figures shown are illustrative placeholders and are updated as our network evolves.",
+    note: "Figures published by Careline and updated as our network evolves.",
     professionals: "Healthcare professionals",
     countries: "Countries covered",
     specialties: "Medical specialties",
@@ -585,7 +583,7 @@ export const en = {
       who: {
         heading: "1. Who we are",
         body: {
-          0: 'Careline ("we", "us") facilitates access to healthcare professionals and coordinates medical appointment requests on behalf of patients and organizations. The data controller is Careline SARL, SARL, registered office: to be confirmed.',
+          0: 'Careline ("we", "us") facilitates access to healthcare professionals and coordinates medical appointment requests on behalf of patients and organizations. The data controller is Careline SARL, SARL, registered office: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar.',
         },
       },
       data: {
@@ -716,7 +714,7 @@ export const en = {
       publisher: {
         heading: "Publisher",
         body: {
-          0: "Careline SARL - SARL - registered office: to be confirmed",
+          0: "Careline SARL - SARL - registered office: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
         },
       },
       contact: {

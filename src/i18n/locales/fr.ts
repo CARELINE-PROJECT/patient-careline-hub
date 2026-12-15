@@ -18,10 +18,8 @@ export const fr: PartialDictionary = {
   },
   site: {
     tagline: "La prise de rendez-vous médicaux, simplifiée.",
-    address: "à confirmer",
+    address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
     supportHours: "24h/24, 7j/7",
-    contactDetailsPlaceholder:
-      "Coordonnées provisoires - remplacez l'email, l'adresse et les horaires par vos informations vérifiées.",
     stats: {
       professionals: "10 Millions",
       countries: "52",
@@ -229,7 +227,7 @@ export const fr: PartialDictionary = {
     badge: "Rendez-vous médicaux internationaux",
     title: "La prise de rendez-vous médicaux, simplifiée.",
     subtitle:
-      "Careline met en relation les patients avec des professionnels de santé de confiance et aide les patients à obtenir un accès fluide aux rendez-vous médicaux dans le monde entier.",
+      "Careline assure un service administratif de prise et de gestion de rendez-vous pour les professionnels de santé partenaires. Le patient choisit librement son praticien. Careline ne délivre ni soin, ni avis médical.",
     trust1: "Confidentialité dès la conception",
     trust2: "Accompagnement multilingue",
     trust3: "Réseau international de praticiens",
@@ -245,7 +243,7 @@ export const fr: PartialDictionary = {
   },
   stats: {
     title: "Careline en un coup d'œil",
-    note: "Les chiffres présentés sont des valeurs indicatives, mises à jour au fil de l'évolution du réseau.",
+    note: "Chiffres publiés par Careline et mis à jour au fil de l’évolution du réseau.",
     professionals: "Professionnels de santé",
     countries: "Pays couverts",
     specialties: "Spécialités médicales",
@@ -589,7 +587,7 @@ export const fr: PartialDictionary = {
       who: {
         heading: "1. Qui nous sommes",
         body: {
-          0: 'Careline ("nous") facilite l’accès à des professionnels de santé et coordonne les demandes de rendez-vous médicaux pour les patients et les organisations. Le responsable du traitement est Careline SARL, SARL, siège social : à confirmer.',
+          0: 'Careline ("nous") facilite l’accès à des professionnels de santé et coordonne les demandes de rendez-vous médicaux pour les patients et les organisations. Le responsable du traitement est Careline SARL, SARL, siège social : Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar.',
         },
       },
       data: {
@@ -722,7 +720,7 @@ export const fr: PartialDictionary = {
       publisher: {
         heading: "Éditeur",
         body: {
-          0: "Careline SARL - SARL - siège social : à confirmer",
+          0: "Careline SARL - SARL - siège social : Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
         },
       },
       contact: {

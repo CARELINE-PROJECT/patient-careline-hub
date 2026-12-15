@@ -18,10 +18,8 @@ export const nl: PartialDictionary = {
   },
   site: {
     tagline: "Medische afspraken, eenvoudig gemaakt.",
-    address: "te bevestigen",
+    address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
     supportHours: "24 uur per dag, 7 dagen per week",
-    contactDetailsPlaceholder:
-      "Tijdelijke contactgegevens - vervang e-mail, adres en openingstijden door uw geverifieerde informatie.",
     stats: {
       professionals: "10 mln+",
       countries: "52",
@@ -220,7 +218,7 @@ export const nl: PartialDictionary = {
     badge: "Internationale medische afspraken",
     title: "Medische afspraken, eenvoudig gemaakt.",
     subtitle:
-      "Careline verbindt patiënten met vertrouwde zorgverleners en helpt patiënten om wereldwijd een vlotte toegang tot medische afspraken te krijgen.",
+      "Careline verzorgt de administratieve planning en het beheer van afspraken voor partner-zorgprofessionals. De patiënt kiest vrij zijn of haar zorgverlener. Careline verleent geen zorg en geeft geen medisch advies.",
     trust1: "Privacy vanaf het ontwerp",
     trust2: "Meertalige begeleiding",
     trust3: "Internationaal netwerk van zorgverleners",
@@ -236,7 +234,7 @@ export const nl: PartialDictionary = {
   },
   stats: {
     title: "Careline in één oogopslag",
-    note: "De gepresenteerde cijfers zijn indicatieve waarden, bijgewerkt naarmate het netwerk zich ontwikkelt.",
+    note: "Cijfers gepubliceerd door Careline en bijgewerkt naarmate ons netwerk zich ontwikkelt.",
     professionals: "Zorgverleners",
     countries: "Gedekte landen",
     specialties: "Medische specialismen",
@@ -580,7 +578,7 @@ export const nl: PartialDictionary = {
       who: {
         heading: "1. Wie wij zijn",
         body: {
-          0: 'Careline ("wij") vergemakkelijkt de toegang tot zorgverleners en coördineert verzoeken om medische afspraken voor patiënten en organisaties. De verwerkingsverantwoordelijke is Careline SARL, SARL, zetel: te bevestigen.',
+          0: 'Careline ("wij") vergemakkelijkt de toegang tot zorgverleners en coördineert verzoeken om medische afspraken voor patiënten en organisaties. De verwerkingsverantwoordelijke is Careline SARL, SARL, zetel: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar.',
         },
       },
       data: {
@@ -713,7 +711,7 @@ export const nl: PartialDictionary = {
       publisher: {
         heading: "Uitgever",
         body: {
-          0: "Careline SARL - SARL - zetel: te bevestigen",
+          0: "Careline SARL - SARL - zetel: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
         },
       },
       contact: {

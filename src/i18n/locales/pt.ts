@@ -18,10 +18,8 @@ export const pt: PartialDictionary = {
   },
   site: {
     tagline: "Marcação de consultas médicas, simplificada.",
-    address: "a confirmar",
+    address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
     supportHours: "24 horas por dia, 7 dias por semana",
-    contactDetailsPlaceholder:
-      "Dados de contacto provisórios - substitua o email, o endereço e o horário pelas suas informações verificadas.",
     stats: {
       professionals: "10 Milhões",
       countries: "52",
@@ -220,7 +218,7 @@ export const pt: PartialDictionary = {
     badge: "Consultas médicas internacionais",
     title: "Marcação de consultas médicas, simplificada.",
     subtitle:
-      "A Careline liga os pacientes a profissionais de saúde de confiança e ajuda os pacientes a obter um acesso fluido às consultas médicas em todo o mundo.",
+      "A Careline assegura um serviço administrativo de marcação e gestão de consultas para profissionais de saúde parceiros. O paciente escolhe livremente o seu profissional. A Careline não presta cuidados de saúde nem fornece aconselhamento médico.",
     trust1: "Privacidade desde a conceção",
     trust2: "Acompanhamento multilingue",
     trust3: "Rede internacional de profissionais",
@@ -236,7 +234,7 @@ export const pt: PartialDictionary = {
   },
   stats: {
     title: "A Careline num relance",
-    note: "Os números apresentados são valores indicativos, atualizados à medida que a rede evolui.",
+    note: "Dados publicados pela Careline e atualizados à medida que a nossa rede evolui.",
     professionals: "Profissionais de saúde",
     countries: "Países abrangidos",
     specialties: "Especialidades médicas",
@@ -580,7 +578,7 @@ export const pt: PartialDictionary = {
       who: {
         heading: "1. Quem somos",
         body: {
-          0: 'A Careline ("nós") facilita o acesso a profissionais de saúde e coordena os pedidos de marcação de consultas médicas para pacientes e organizações. O responsável pelo tratamento é a Careline SARL, SARL, sede: a confirmar.',
+          0: 'A Careline ("nós") facilita o acesso a profissionais de saúde e coordena os pedidos de marcação de consultas médicas para pacientes e organizações. O responsável pelo tratamento é a Careline SARL, SARL, sede: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar.',
         },
       },
       data: {
@@ -713,7 +711,7 @@ export const pt: PartialDictionary = {
       publisher: {
         heading: "Editor",
         body: {
-          0: "Careline SARL - SARL - sede: a confirmar",
+          0: "Careline SARL - SARL - sede: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
         },
       },
       contact: {

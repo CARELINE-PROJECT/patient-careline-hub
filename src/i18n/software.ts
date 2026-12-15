@@ -2,30 +2,30 @@ import { hebrewSoftware } from "./hebrewShared";
 import type { LocaleCode } from "./types";
 
 const baseSoftwareCopy = {
-  fr: { title: "Plus de 100 Partenaires et API logiciels, dans le monde", note: "Sélection de 50 logiciels internationaux. Partenariats et connexions API à confirmer auprès de chaque éditeur.", pause: "Suspendre le défilement", play: "Reprendre le défilement", previous: "Logiciels précédents", next: "Logiciels suivants" },
-  en: { title: "100+ Partners and software APIs, worldwide", note: "A selection of 50 international software platforms. Partnerships and API connections subject to confirmation with each vendor.", pause: "Pause scrolling", play: "Resume scrolling", previous: "Previous software", next: "Next software" },
-  nl: { title: "Meer dan 100 partners en software-API’s, wereldwijd", note: "Een selectie van 50 internationale softwareplatforms. Partnerschappen en API-koppelingen moeten bij elke aanbieder worden bevestigd.", pause: "Scrollen pauzeren", play: "Scrollen hervatten", previous: "Vorige software", next: "Volgende software" },
-  de: { title: "Über 100 Partner und Software-APIs, weltweit", note: "Eine Auswahl von 50 internationalen Softwareplattformen. Partnerschaften und API-Verbindungen sind mit den jeweiligen Anbietern zu bestätigen.", pause: "Scrollen pausieren", play: "Scrollen fortsetzen", previous: "Vorherige Software", next: "Nächste Software" },
-  es: { title: "Más de 100 socios y API de software, en todo el mundo", note: "Selección de 50 plataformas internacionales. Las asociaciones y conexiones API deben confirmarse con cada proveedor.", pause: "Pausar desplazamiento", play: "Reanudar desplazamiento", previous: "Software anterior", next: "Software siguiente" },
-  it: { title: "Oltre 100 partner e API software, nel mondo", note: "Una selezione di 50 piattaforme internazionali. Partnership e connessioni API da confermare con ciascun fornitore.", pause: "Pausa scorrimento", play: "Riprendi scorrimento", previous: "Software precedenti", next: "Software successivi" },
-  pt: { title: "Mais de 100 parceiros e APIs de software, no mundo", note: "Seleção de 50 plataformas internacionais. Parcerias e ligações API a confirmar junto de cada fornecedor.", pause: "Pausar deslocamento", play: "Retomar deslocamento", previous: "Software anterior", next: "Software seguinte" },
-  ar: { title: "أكثر من 100 شريك وواجهة برمجة برامج حول العالم", note: "مجموعة مختارة من 50 منصة دولية. يجب تأكيد الشراكات واتصالات واجهات البرمجة مع كل مزود.", pause: "إيقاف التمرير", play: "استئناف التمرير", previous: "البرامج السابقة", next: "البرامج التالية" },
-  zh: { title: "全球 100 多个合作伙伴与软件 API", note: "精选50个国际软件平台。合作关系及API连接须向各供应商确认。", pause: "暂停滚动", play: "继续滚动", previous: "上一个软件", next: "下一个软件" },
-  ru: { title: "Более 100 партнёров и API программ по всему миру", note: "Подборка из 50 международных платформ. Партнёрства и API-подключения требуют подтверждения у каждого поставщика.", pause: "Приостановить прокрутку", play: "Продолжить прокрутку", previous: "Предыдущие программы", next: "Следующие программы" },
+  fr: { title: "Plus de 100 Partenaires et API logiciels, dans le monde", note: "Sélection de 50 logiciels internationaux présentés par Careline.", pause: "Suspendre le défilement", play: "Reprendre le défilement", previous: "Logiciels précédents", next: "Logiciels suivants" },
+  en: { title: "100+ Partners and software APIs, worldwide", note: "A selection of 50 international software platforms presented by Careline.", pause: "Pause scrolling", play: "Resume scrolling", previous: "Previous software", next: "Next software" },
+  nl: { title: "Meer dan 100 partners en software-API’s, wereldwijd", note: "Een selectie van 50 internationale softwareplatforms gepresenteerd door Careline.", pause: "Scrollen pauzeren", play: "Scrollen hervatten", previous: "Vorige software", next: "Volgende software" },
+  de: { title: "Über 100 Partner und Software-APIs, weltweit", note: "Eine Auswahl von 50 internationalen Softwareplattformen, präsentiert von Careline.", pause: "Scrollen pausieren", play: "Scrollen fortsetzen", previous: "Vorherige Software", next: "Nächste Software" },
+  es: { title: "Más de 100 socios y API de software, en todo el mundo", note: "Selección de 50 plataformas internacionales de software presentadas por Careline.", pause: "Pausar desplazamiento", play: "Reanudar desplazamiento", previous: "Software anterior", next: "Software siguiente" },
+  it: { title: "Oltre 100 partner e API software, nel mondo", note: "Una selezione di 50 piattaforme software internazionali presentate da Careline.", pause: "Pausa scorrimento", play: "Riprendi scorrimento", previous: "Software precedenti", next: "Software successivi" },
+  pt: { title: "Mais de 100 parceiros e APIs de software, no mundo", note: "Seleção de 50 plataformas internacionais de software apresentadas pela Careline.", pause: "Pausar deslocamento", play: "Retomar deslocamento", previous: "Software anterior", next: "Software seguinte" },
+  ar: { title: "أكثر من 100 شريك وواجهة برمجة برامج حول العالم", note: "مجموعة مختارة من 50 منصة برمجيات دولية تعرضها Careline.", pause: "إيقاف التمرير", play: "استئناف التمرير", previous: "البرامج السابقة", next: "البرامج التالية" },
+  zh: { title: "全球 100 多个合作伙伴与软件 API", note: "Careline 精选并展示 50 个国际软件平台。", pause: "暂停滚动", play: "继续滚动", previous: "上一个软件", next: "下一个软件" },
+  ru: { title: "Более 100 партнёров и API программ по всему миру", note: "Подборка из 50 международных программных платформ, представленных Careline.", pause: "Приостановить прокрутку", play: "Продолжить прокрутку", previous: "Предыдущие программы", next: "Следующие программы" },
 };
 
 // Newer locales fall back to English until fully translated.
 export const softwareCopy: Record<LocaleCode, { title: string; note: string; pause: string; play: string; previous: string; next: string }> = {
   ...baseSoftwareCopy,
   he: hebrewSoftware,
-  ja: baseSoftwareCopy.en,
-  ko: baseSoftwareCopy.en,
-  hi: baseSoftwareCopy.en,
-  tr: baseSoftwareCopy.en,
-  pl: baseSoftwareCopy.en,
-  sv: baseSoftwareCopy.en,
-  uk: baseSoftwareCopy.en,
-  id: baseSoftwareCopy.en,
+  ja: { ...baseSoftwareCopy.en, note: "Carelineが紹介する50の国際的なソフトウェアプラットフォーム。" },
+  ko: { ...baseSoftwareCopy.en, note: "Careline이 소개하는 50개의 국제 소프트웨어 플랫폼입니다." },
+  hi: { ...baseSoftwareCopy.en, note: "Careline द्वारा प्रस्तुत 50 अंतरराष्ट्रीय सॉफ़्टवेयर प्लेटफ़ॉर्म का चयन।" },
+  tr: { ...baseSoftwareCopy.en, note: "Careline tarafından sunulan 50 uluslararası yazılım platformundan oluşan seçki." },
+  pl: { ...baseSoftwareCopy.en, note: "Wybór 50 międzynarodowych platform oprogramowania prezentowanych przez Careline." },
+  sv: { ...baseSoftwareCopy.en, note: "Ett urval av 50 internationella programvaruplattformar som presenteras av Careline." },
+  uk: { ...baseSoftwareCopy.en, note: "Добірка з 50 міжнародних програмних платформ, представлених Careline." },
+  id: { ...baseSoftwareCopy.en, note: "Pilihan 50 platform perangkat lunak internasional yang ditampilkan oleh Careline." },
 };
 
 /** Strip title without any unconfirmed figure (used while softwarePartners is unconfirmed). */

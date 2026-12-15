@@ -18,10 +18,8 @@ export const de: PartialDictionary = {
   },
   site: {
     tagline: "Medizinische Termine, einfach gemacht.",
-    address: "noch zu bestätigen",
+    address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
     supportHours: "24 Stunden täglich, 7 Tage die Woche",
-    contactDetailsPlaceholder:
-      "Vorläufige Kontaktdaten - ersetzen Sie E-Mail, Adresse und Zeiten durch Ihre geprüften Angaben.",
     stats: {
       professionals: "10 Mio.+",
       countries: "52",
@@ -222,7 +220,7 @@ export const de: PartialDictionary = {
     badge: "Internationale medizinische Termine",
     title: "Medizinische Termine, einfach gemacht.",
     subtitle:
-      "Careline verbindet Patienten mit vertrauenswürdigen Gesundheitsfachkräften und hilft Patienten, weltweit einen reibungslosen Zugang zu medizinischen Terminen zu erhalten.",
+      "Careline übernimmt die administrative Terminvereinbarung und -verwaltung für medizinische Partnerfachkräfte. Patientinnen und Patienten wählen ihre behandelnde Fachkraft frei. Careline erbringt weder Behandlungen noch medizinische Beratung.",
     trust1: "Datenschutz von Anfang an",
     trust2: "Mehrsprachige Betreuung",
     trust3: "Internationales Behandlernetzwerk",
@@ -238,7 +236,7 @@ export const de: PartialDictionary = {
   },
   stats: {
     title: "Careline auf einen Blick",
-    note: "Die gezeigten Zahlen sind Richtwerte und werden mit der Entwicklung des Netzwerks aktualisiert.",
+    note: "Von Careline veröffentlichte Zahlen, die mit der Entwicklung unseres Netzwerks aktualisiert werden.",
     professionals: "Gesundheitsfachkräfte",
     countries: "Abgedeckte Länder",
     specialties: "Medizinische Fachgebiete",
@@ -582,7 +580,7 @@ export const de: PartialDictionary = {
       who: {
         heading: "1. Wer wir sind",
         body: {
-          0: "Careline („wir“) erleichtert den Zugang zu Gesundheitsfachkräften und koordiniert medizinische Terminanfragen für Patienten und Organisationen. Verantwortlich für die Verarbeitung ist Careline SARL, SARL, Sitz: noch zu bestätigen.",
+          0: "Careline („wir“) erleichtert den Zugang zu Gesundheitsfachkräften und koordiniert medizinische Terminanfragen für Patienten und Organisationen. Verantwortlich für die Verarbeitung ist Careline SARL, SARL, Sitz: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar.",
         },
       },
       data: {
@@ -715,7 +713,7 @@ export const de: PartialDictionary = {
       publisher: {
         heading: "Herausgeber",
         body: {
-          0: "Careline SARL - SARL - Sitz: noch zu bestätigen",
+          0: "Careline SARL - SARL - Sitz: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
         },
       },
       contact: {

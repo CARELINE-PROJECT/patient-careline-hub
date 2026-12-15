@@ -16,10 +16,8 @@ export const es: PartialDictionary = {
   },
   site: {
     tagline: "Citas médicas, de forma sencilla.",
-    address: "por confirmar",
+    address: "Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
     supportHours: "24 horas al día, 7 días a la semana",
-    contactDetailsPlaceholder:
-      "Datos de contacto provisionales: sustituya el email, la dirección y los horarios por información verificada.",
     stats: {
       professionals: "10 Millones",
       countries: "52",
@@ -219,7 +217,7 @@ export const es: PartialDictionary = {
     badge: "Citas médicas internacionales",
     title: "Citas médicas, de forma sencilla.",
     subtitle:
-      "Careline conecta a los pacientes con profesionales sanitarios de confianza y ayuda a los pacientes a obtener un acceso fluido a las citas médicas en todo el mundo.",
+      "Careline ofrece un servicio administrativo de reserva y gestión de citas para profesionales sanitarios colaboradores. El paciente elige libremente a su profesional. Careline no presta asistencia sanitaria ni ofrece consejo médico.",
     trust1: "Confidencialidad desde el diseño",
     trust2: "Acompañamiento multilingüe",
     trust3: "Red internacional de profesionales",
@@ -235,7 +233,7 @@ export const es: PartialDictionary = {
   },
   stats: {
     title: "Careline de un vistazo",
-    note: "Las cifras mostradas son valores indicativos y se actualizan a medida que evoluciona nuestra red.",
+    note: "Cifras publicadas por Careline y actualizadas a medida que evoluciona nuestra red.",
     professionals: "Profesionales sanitarios",
     countries: "Países cubiertos",
     specialties: "Especialidades médicas",
@@ -579,7 +577,7 @@ export const es: PartialDictionary = {
       who: {
         heading: "1. Quiénes somos",
         body: {
-          0: 'Careline ("nosotros") facilita el acceso a profesionales sanitarios y coordina solicitudes de citas médicas para pacientes y organizaciones. El responsable del tratamiento es Careline SARL, SARL, domicilio social: por confirmar.',
+          0: 'Careline ("nosotros") facilita el acceso a profesionales sanitarios y coordina solicitudes de citas médicas para pacientes y organizaciones. El responsable del tratamiento es Careline SARL, SARL, domicilio social: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar.',
         },
       },
       data: {
@@ -712,7 +710,7 @@ export const es: PartialDictionary = {
       publisher: {
         heading: "Editor",
         body: {
-          0: "Careline SARL - SARL - domicilio social: por confirmar",
+          0: "Careline SARL - SARL - domicilio social: Lot 0912 C 185 Manodidina ny Gara, Antsirabe I, Madagascar",
         },
       },
       contact: {
