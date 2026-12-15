@@ -140,5 +140,5 @@
 
 ## Ajustements récents
 - [x] Ajuster le décalage des barres de recherche fixes sous l'en-tête (Start-up, Spécialités, Humanitaire) pour que les titres ne soient plus coupés au défilement.
-- [ ] Masquer le badge « Edit with Lovable » sur le site publié.
+- [x] Masquer le badge « Edit with Lovable » sur le site publié.
 - [x] Enrichir la page Professionnels avec des visuels et animations à fort impact marketing.
