@@ -65,7 +65,7 @@ export function HealthOrganisationDirectory({ filters }: { filters: Organisation
       <p className="text-sm font-medium text-brand">{c.ui.eyebrow}</p>
       <h2 id="organizations-title" className="mt-2 font-display text-3xl leading-tight text-branddeep">{c.ui.title}</h2>
       <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground">{c.ui.notice}</p>
-      <div className="sticky top-16 z-20 mt-6 hidden rounded-lg border border-border bg-background/95 p-4 shadow-sm backdrop-blur md:block">{controls}</div>
+      <div className="sticky top-[var(--sticky-header-offset,5.25rem)] z-20 mt-6 hidden rounded-lg border border-border bg-background/95 p-4 shadow-sm backdrop-blur md:block">{controls}</div>
       <div className="mt-6 md:hidden"><Sheet><SheetTrigger asChild><Button variant="outline" className="w-full"><SlidersHorizontal aria-hidden="true" />{c.ui.filters}{active && " •"}</Button></SheetTrigger>
         <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto"><SheetHeader><SheetTitle>{c.ui.filters}</SheetTitle></SheetHeader><div className="mt-4">{controls}</div></SheetContent></Sheet></div>
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">

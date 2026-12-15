@@ -16,6 +16,7 @@ import { specialtyPath, specialtyPhoto } from "@/content/specialtyDetail";
 import { specialtyIds } from "@/config/specialties";
 import { laserGuides } from "@/content/laserGuides";
 import { startupPath } from "@/i18n/startups";
+import { professionalsPhotos } from "@/config/professionalsPhotos";
 
 /** Photos visible on each page (locale-free path); kept in sync with the page components. */
 const pagePhotos: Record<string, PhotoId[]> = {
@@ -24,7 +25,7 @@ const pagePhotos: Record<string, PhotoId[]> = {
   "/companies": ["equipe-careline-internationale-reunion"],
   "/contact": ["coordinatrice-careline-suivi-patient"],
   "/how-it-works": ["patient-demande-rendez-vous-telephone"],
-  "/professionals": ["ophtalmologiste-accueil-patient-consultation"],
+  "/professionals": [...professionalsPhotos],
   "/security": ["securite-donnees-careline-protection"],
   "/specialties": [...new Set<PhotoId>(["chirurgie-laser-yeux-ophtalmologiste", ...directorySpecialties.map(specialtyPhoto)])],
   "/chirurgie-laser-yeux": ["femto-lasik-topographie-cornee"],

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Menu, X } from "lucide-react";
 import logoAsset from "@/assets/careline-logo-final.webp.asset.json";
@@ -23,9 +23,24 @@ const navItems = [
 export function Header() {
   const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const update = () => {
+      const height = Math.ceil(el.getBoundingClientRect().height);
+      if (height > 0) document.documentElement.style.setProperty("--sticky-header-offset", `${height}px`);
+    };
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"

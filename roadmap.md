@@ -137,3 +137,8 @@
 - [x] Formulaires : détecter pays/ville, mémoriser les coordonnées non sensibles avec consentement, reprendre la spécialité de la page précédente et sélectionner « en cabinet » par défaut.
 - [x] Contact : ne plus afficher contact@careline.doctor, lier vers le formulaire, supprimer Société et Sujet.
 - [x] Supprimer les pages et liens Presse et Registre des prestataires techniques.
+
+## Ajustements récents
+- [x] Ajuster le décalage des barres de recherche fixes sous l'en-tête (Start-up, Spécialités, Humanitaire) pour que les titres ne soient plus coupés au défilement.
+- [ ] Masquer le badge « Edit with Lovable » sur le site publié.
+- [x] Enrichir la page Professionnels avec des visuels et animations à fort impact marketing.

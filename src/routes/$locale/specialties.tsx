@@ -30,7 +30,7 @@ function Specialties() {
     </section>
     <section className="px-5 py-7 sm:px-8">
       <div className="mx-auto max-w-6xl">
-        <div data-testid="specialty-sticky-search" className="sticky top-16 z-30 -mx-5 bg-background/95 px-5 py-3 shadow-sm backdrop-blur-xl sm:-mx-8 sm:px-8">
+        <div data-testid="specialty-sticky-search" className="sticky top-[var(--sticky-header-offset,5.25rem)] z-30 -mx-5 bg-background/95 px-5 pb-3 pt-4 shadow-sm backdrop-blur-xl sm:-mx-8 sm:px-8">
           <div className="relative max-w-xl">
             <Search className="pointer-events-none absolute start-3 top-3 size-4 text-muted-foreground" aria-hidden="true" />
             <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={specialtyUi[locale].placeholder} aria-label={specialtyUi[locale].placeholder} className="h-10 ps-10" />

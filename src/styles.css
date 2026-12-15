@@ -193,6 +193,10 @@
 }
 
 @layer base {
+  :root {
+    --sticky-header-offset: 5.25rem;
+  }
+
   * {
     border-color: var(--color-border);
   }
