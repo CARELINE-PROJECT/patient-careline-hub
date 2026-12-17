@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "run_id": "01a2856e-1af7-7a3b-a76b-e7665c972b0a",
+  "refreshed_at": "2026-12-17T19:18:16.668448396Z",
+  "nudged_at": "2026-12-17T19:10:13.535Z",
+  "period": "du 10 au 17 décembre 2026",
+  "window": {
+    "from": "2026-12-10",
+    "to": "2026-12-17",
+    "visits": 78
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "show-error-when-request-fails",
+      "lane": "required",
+      "title": "Prévenir le patient quand sa demande n'est pas partie",
+      "status": "open",
+      "problem": "Les patients ne savent pas si leur demande a vraiment été transmise",
+      "cause": "La confirmation et le numéro de demande s'affichent même quand l'envoi au secrétariat échoue, donc le patient croit sa demande reçue.",
+      "kind": "change",
+      "source": "code",
+      "target": {
+        "metric": "Demandes de rendez-vous envoyées chaque semaine",
+        "window_days": 14
+      },
+      "cta": "Signaler un envoi échoué",
+      "change": "Afficher un message d'erreur et un bouton Réessayer, pour que le patient renvoie sa demande.",
+      "message": "Sur le formulaire de demande de rendez-vous, n'affiche la confirmation et le numéro de demande que si la demande est bien arrivée au secrétariat. Sinon, affiche un message d'erreur clair avec un bouton pour réessayer, et fais en sorte que le bouton d'envoi ne tourne pas sans fin si l'envoi plante. Aujourd'hui la confirmation s'affiche même quand l'envoi échoue. Étape show-error-when-request-fails de .lovable/north-star/next-steps.json.",
+      "journey_step": "Formulaire de demande",
+      "context": "Du 10 au 17 décembre 2026 : 78 visites, dont 11 visites automatisées (même page de spécialité en portugais, le 15 décembre vers 16 h) laissées de côté, soit 67 visites humaines. 8 visites ont atteint une page de demande de rendez-vous (fr, zh, ar), 1 a cliqué sur le bouton d'envoi. Le formulaire envoie la demande par email au secrétariat via une fonction serveur ; son résultat (envoyé ou non) est ignoré par le formulaire, qui affiche toujours le panneau de succès, et une erreur levée pendant l'envoi laisse le bouton en chargement. Le README liste encore la vérification du sous-domaine d'envoi des emails comme démarche à faire : un échec d'envoi n'est donc pas exclu. Les autres formulaires (contact, partenaire) passent par le même envoi."
+    },
+    {
+      "id": "list-in-health-directories",
+      "lane": "reach",
+      "title": "Inscrire Careline dans un annuaire de santé pertinent",
+      "status": "open",
+      "why": "Sur 67 visites, 12 arrivent depuis Google et 52 sans site d'origine.",
+      "problem": "Peu de patients arrivent encore jusqu'au site",
+      "cause": "Hormis Google, aucun autre site n'envoie de visiteurs vers le site.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Demandes de rendez-vous envoyées chaque semaine",
+        "window_days": 30
+      },
+      "cta": "S'inscrire dans un annuaire",
+      "change": "Choisir un annuaire consulté par des patients, pour qu'ils trouvent le formulaire de demande.",
+      "message": "Aide-moi à choisir un annuaire de santé suivi par des patients où inscrire Careline avec son identité officielle, en respectant les consignes du README : pas de fiche pour un bureau non confirmé, contact public par email uniquement, et une simple inscription n'est pas un partenariat. Hormis Google, aucun site n'envoie encore de visiteurs. Étape list-in-health-directories de .lovable/north-star/next-steps.json.",
+      "journey_step": "Arrivée sur le site",
+      "context": "Du 10 au 17 décembre 2026 : 78 visites, dont 11 visites automatisées (même page de spécialité en portugais, le 15 décembre vers 16 h) laissées de côté, soit 67 visites humaines. Sites d'origine : 52 visites sans site d'origine, 12 depuis Google, 3 depuis careline.doctor. Aucun document marketing enregistré. Le README prévoit déjà les annuaires comme démarche hors site. Compétence : marketing."
+    },
+    {
+      "id": "count-sent-requests",
+      "lane": "measurement",
+      "title": "Compter chaque demande de rendez-vous bien envoyée",
+      "status": "open",
+      "problem": "Vous ne voyez pas combien de demandes partent chaque semaine",
+      "cause": "Le site ne garde aucune trace des demandes : elles partent seulement par email au secrétariat.",
+      "kind": "instrumentation",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Demandes de rendez-vous envoyées chaque semaine",
+        "window_days": 14
+      },
+      "cta": "Compter chaque demande",
+      "change": "Compter une demande seulement quand elle arrive au secrétariat, pour suivre le total de la semaine.",
+      "message": "Compte chaque demande de rendez-vous uniquement quand elle est bien arrivée au secrétariat, pour que je voie combien de demandes partent chaque semaine. Aujourd'hui rien ne les compte sur le site. Étape count-sent-requests de .lovable/north-star/next-steps.json.",
+      "journey_step": "Clic sur Envoyer la demande",
+      "context": "Du 10 au 17 décembre 2026 : 78 visites, dont 11 visites automatisées (même page de spécialité en portugais, le 15 décembre vers 16 h) laissées de côté, soit 67 visites humaines. Aucun événement nommé n'a été reçu sur la semaine. Le suivi de formulaire existant n'alimente que Google Tag Manager, dont l'identifiant n'est pas configuré. Les demandes ne sont enregistrées nulle part, seulement envoyées par email. Compétence : user-app-events-instrumentation."
+    },
+    {
+      "id": "reply-to-patient-email",
+      "lane": "polish",
+      "title": "Permettre au secrétariat de répondre au patient d'un clic",
+      "status": "open",
+      "problem": "Le secrétariat ne peut pas répondre au patient depuis l'email reçu",
+      "cause": "L'email de demande reçu par le secrétariat vient d'une adresse sans réponse, donc il faut recopier l'email du patient pour lui écrire.",
+      "kind": "change",
+      "source": "code",
+      "cta": "Répondre en un clic",
+      "change": "Mettre l'email du patient en adresse de réponse, pour que le secrétariat lui propose des praticiens.",
+      "message": "Dans l'email que le secrétariat reçoit pour chaque demande de rendez-vous, mets l'adresse email du patient en adresse de réponse, pour pouvoir lui répondre d'un clic. Aujourd'hui l'email vient d'une adresse sans réponse. Étape reply-to-patient-email de .lovable/north-star/next-steps.json.",
+      "context": "L'email de demande part d'une adresse noreply vers l'adresse fixe du secrétariat ; la fonction d'envoi accepte déjà une adresse de réponse, non utilisée. Vaut aussi pour les formulaires contact et partenaire."
+    },
+    {
+      "id": "patient-confirmation-email",
+      "lane": "polish",
+      "title": "Envoyer au patient un email de confirmation avec son numéro",
+      "status": "open",
+      "problem": "Les patients ne reçoivent rien par email après leur demande",
+      "cause": "Seul le secrétariat reçoit un email : le patient n'a que le numéro affiché à l'écran, donc il le perd s'il ferme la page.",
+      "kind": "feature",
+      "source": "code",
+      "cta": "Confirmer par email",
+      "change": "Envoyer au patient, après sa demande, un email avec son numéro, pour qu'il le retrouve plus tard.",
+      "message": "Après chaque demande de rendez-vous bien envoyée, envoie au patient un email dans sa langue avec son numéro de demande et les prochaines étapes. Aujourd'hui seul le secrétariat reçoit un email. Étape patient-confirmation-email de .lovable/north-star/next-steps.json.",
+      "context": "Les emails passent déjà par l'envoi d'emails Lovable configuré dans le projet, avec un seul modèle destiné au secrétariat. Le site existe en 19 langues."
+    }
+  ]
+}
